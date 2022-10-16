@@ -6,17 +6,23 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 public class Reactor extends AbstractActor{
     private int temperature;
     private int damage;
+    private boolean status;
     private Animation normalAnimation;
     private Animation hotAnimation;
     private Animation brokenAnimation;
+    private Animation extinguishedAnimation;
+    private Light light;
 
     public Reactor(){
         this.temperature=0;
         this.damage=0;
+        this.status=true;
         this.normalAnimation = new Animation("sprites/reactor_on.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
+        this.extinguishedAnimation = new Animation("sprites/reactor_extinguished.png");
         setAnimation(normalAnimation);
+        light=null;
     }
 
     public int getDamage() {
@@ -30,7 +36,7 @@ public class Reactor extends AbstractActor{
     public void increaseTemperature(int increment){
         int inc=increment;
         int dmg;
-        if(increment>0) {
+        if(increment>0 && status==true) {
             if (damage > 66) {
                 inc = 2 * increment;
             } else if (damage >= 33) {
@@ -42,30 +48,14 @@ public class Reactor extends AbstractActor{
             }
             if (temperature > 2000) {
                 if (inc > 0) {
-                    dmg = (int) Math.floor((temperature - 2000) * 0.025);
+                    dmg = (int) Math.ceil((temperature - 2000) * 0.025);
                     if (dmg > damage) {
                         damage = dmg;
                     }
-                    if (damage > 100) {
+                    if (damage >= 100) {
                         damage = 100;
+                        turnOff();
                     }
-                    /*if(damage>=75) {
-                        normalAnimation.setFrameDuration(0.025f);
-                        hotAnimation.setFrameDuration(0.025f);
-                        brokenAnimation.setFrameDuration(0.025f);
-                    } else if(damage>=50){
-                        normalAnimation.setFrameDuration(0.05f);
-                        hotAnimation.setFrameDuration(0.05f);
-                        brokenAnimation.setFrameDuration(0.05f);
-                    } else if(damage>=25){
-                        normalAnimation.setFrameDuration(0.075f);
-                        hotAnimation.setFrameDuration(0.075f);
-                        brokenAnimation.setFrameDuration(0.075f);
-                    }else{
-                        normalAnimation.setFrameDuration(0.1f);
-                        hotAnimation.setFrameDuration(0.1f);
-                        brokenAnimation.setFrameDuration(0.1f);
-                    }*/
                 }
             }
         }
@@ -73,12 +63,12 @@ public class Reactor extends AbstractActor{
     }
 
     public void decreaseTemperature(int decrement){
-        if(decrement>0) {
+        if(decrement > 0 && status==true) {
             if (damage < 100) {
                 if (damage < 50) {
                     temperature = temperature - decrement;
                 } else {
-                    temperature = temperature - (decrement / 2);
+                    temperature = (int) Math.ceil(temperature - (decrement / 2));
                 }
                 if (temperature < 0) {
                     temperature = 0;
@@ -90,12 +80,81 @@ public class Reactor extends AbstractActor{
 
     private void updateAnimation()
     {
-        if(temperature>=6000) {
+        if(temperature >= 6000){
             setAnimation(brokenAnimation);
-        } else if (temperature>4000) {
+        }else if (temperature > 4000) {
             setAnimation(hotAnimation);
-        } else if (temperature<4000) {
+        } else if (temperature < 4000) {
             setAnimation(normalAnimation);
+        }
+        if(status==false) {
+            setAnimation(brokenAnimation);
+        }
+        if(temperature <6000 && damage==100){
+            setAnimation(extinguishedAnimation);
+        }
+        if(damage>=75) {
+            getAnimation().setFrameDuration(0.025f);
+        } else if(damage>=50){
+            getAnimation().setFrameDuration(0.05f);
+        } else if(damage>=25){
+            getAnimation().setFrameDuration(0.075f);
+        }else{
+            getAnimation().setFrameDuration(0.1f);
+        }
+    }
+
+    public void repairWith(Hammer hammer)
+    {
+        if(hammer == null || this.damage == 100)
+        {
+            return;
+        }
+
+        damage=Math.max(0,damage-50);
+        temperature = (int)Math.max(2000,2000+damage*40);
+        updateAnimation();
+        hammer.use();
+    }
+
+    public void turnOn(){
+        status=true;
+        updateAnimation();
+        this.light.setElectricityFlow(true);
+    }
+
+    public void turnOff(){
+        status=false;
+        updateAnimation();
+        if(this.light!=null) {
+            this.light.setElectricityFlow(false);
+        }
+    }
+    public boolean isRunning(){
+        return status;
+    }
+    public void addLight(Light light){
+        if(this.light!=null) {
+            return;
+        }
+        this.light=light;
+        if(this.status==true&&this.getDamage()<100) {
+            this.light.setElectricityFlow(true);
+        } else {
+            this.light.setElectricityFlow(false);
+        }
+    }
+
+    public void removeLight(){
+        this.light.setElectricityFlow(false);
+        this.light=null;
+    }
+
+    public void extinguishWith(FireExtinguisher fireExtinguisher){
+        if(this.damage==100){
+            fireExtinguisher.use();
+            this.temperature=4000;
+            updateAnimation();
         }
     }
 }
