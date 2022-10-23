@@ -1,12 +1,18 @@
 package sk.tuke.kpi.oop.game;
 
+import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
+import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
+import sk.tuke.kpi.oop.game.tools.Hammer;
 
 public class Reactor extends AbstractActor{
     private int temperature;
     private int damage;
     private boolean status;
+    private Animation offAnimation;
     private Animation normalAnimation;
     private Animation hotAnimation;
     private Animation brokenAnimation;
@@ -16,7 +22,8 @@ public class Reactor extends AbstractActor{
     public Reactor(){
         this.temperature=0;
         this.damage=0;
-        this.status=true;
+        this.status=false;
+        this.offAnimation = new Animation("sprites/reactor.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.normalAnimation = new Animation("sprites/reactor_on.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
@@ -88,7 +95,7 @@ public class Reactor extends AbstractActor{
             setAnimation(normalAnimation);
         }
         if(status==false) {
-            setAnimation(brokenAnimation);
+            setAnimation(offAnimation);
         }
         if(temperature <6000 && damage==100){
             setAnimation(extinguishedAnimation);
@@ -120,7 +127,9 @@ public class Reactor extends AbstractActor{
     public void turnOn(){
         status=true;
         updateAnimation();
-        this.light.setElectricityFlow(true);
+        if(this.light!=null) {
+            this.light.setElectricityFlow(true);
+        }
     }
 
     public void turnOff(){
@@ -156,5 +165,11 @@ public class Reactor extends AbstractActor{
             this.temperature=4000;
             updateAnimation();
         }
+    }
+
+    @Override
+    public void addedToScene(@NotNull Scene scene) {
+        super.addedToScene(scene);
+        new PerpetualReactorHeating(1).scheduleFor(this);
     }
 }
