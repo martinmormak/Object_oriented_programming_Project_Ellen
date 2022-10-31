@@ -1,8 +1,9 @@
 package sk.tuke.kpi.oop.game.tools;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.Reactor;
 
-public class Hammer extends BreakableTool {
+public class Hammer extends BreakableTool<Reactor> {
     private Animation hammerAnimation;
 
     public Hammer(){
@@ -12,5 +13,10 @@ public class Hammer extends BreakableTool {
         super(uses);
         this.hammerAnimation=new Animation("sprites/hammer.png");
         setAnimation(this.hammerAnimation);
+    }
+    @Override
+    public void useWith(Reactor reactor){
+        if(reactor==null)return;
+        if(reactor.repair()){super.useWith(reactor);}
     }
 }

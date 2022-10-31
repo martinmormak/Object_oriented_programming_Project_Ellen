@@ -7,7 +7,7 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
-public class Cooler extends AbstractActor {
+public class Cooler extends AbstractActor implements Switchable {
     private Reactor reactor;
     private Animation normalAnimation;
     private boolean status;
@@ -20,15 +20,18 @@ public class Cooler extends AbstractActor {
         this.status=false;
     }
 
+    @Override
     public void turnOn() {
         normalAnimation.play();
         status=true;
     }
+    @Override
     public void turnOff() {
         normalAnimation.pause();
         status=false;
     }
-    public boolean get(){
+    @Override
+    public boolean isOn(){
         return status;
     }
     private void coolReactor(){

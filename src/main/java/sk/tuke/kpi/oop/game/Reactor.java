@@ -5,10 +5,11 @@ import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.actions.PerpetualReactorHeating;
-import sk.tuke.kpi.oop.game.tools.FireExtinguisher;
-import sk.tuke.kpi.oop.game.tools.Hammer;
 
-public class Reactor extends AbstractActor{
+import java.util.HashSet;
+import java.util.Set;
+
+public class Reactor extends AbstractActor implements Switchable, Repairable{
     private int temperature;
     private int damage;
     private boolean status;
@@ -17,7 +18,7 @@ public class Reactor extends AbstractActor{
     private Animation hotAnimation;
     private Animation brokenAnimation;
     private Animation extinguishedAnimation;
-    private Light light;
+    private Set<EnergyConsumer> devices;
 
     public Reactor(){
         this.temperature=0;
@@ -29,7 +30,7 @@ public class Reactor extends AbstractActor{
         this.brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.extinguishedAnimation = new Animation("sprites/reactor_extinguished.png");
         setAnimation(normalAnimation);
-        light=null;
+        devices = new HashSet<>();
     }
 
     public int getDamage() {
@@ -49,40 +50,53 @@ public class Reactor extends AbstractActor{
             } else if (damage >= 33) {
                 inc = (int) Math.ceil(increment + increment / 2);
             }
-            temperature = temperature + inc;
+            /*temperature = temperature + inc;
             if (temperature < 0) {
                 temperature = 0;
+            }*/
+            temperature=Math.max(0,temperature + inc);
+            dmg = (int) Math.ceil((temperature - 2000) * 0.025);
+            if (temperature > 2000&&inc > 0&&dmg>damage) {
+                damage=Math.min(100,dmg);
             }
-            if (temperature > 2000) {
-                if (inc > 0) {
-                    dmg = (int) Math.ceil((temperature - 2000) * 0.025);
-                    if (dmg > damage) {
-                        damage = dmg;
-                    }
-                    if (damage >= 100) {
-                        damage = 100;
-                        turnOff();
-                    }
+            /*if (temperature > 2000&&inc > 0) {
+                dmg = (int) Math.ceil((temperature - 2000) * 0.025);
+                if (dmg > damage) {
+                    damage=Math.min(100,dmg);
                 }
-            }
+                if (damage >= 100) {
+                    damage = 100;
+                    turnOff();
+                }
+            }*/
         }
         updateAnimation();
     }
 
     public void decreaseTemperature(int decrement){
-        if(decrement > 0 && status==true) {
-            if (damage < 100) {
-                if (damage < 50) {
-                    temperature = temperature - decrement;
-                } else {
-                    temperature = (int) Math.ceil(temperature - (decrement / 2));
-                }
-                if (temperature < 0) {
-                    temperature = 0;
-                }
+        if(decrement > 0&&damage < 100) {
+            if (damage < 50) {
+                temperature = temperature - decrement;
+            } else {
+                temperature = (int) Math.ceil(temperature - (decrement / 2));
+            }
+            if (temperature < 0) {
+                temperature = 0;
             }
         }
         updateAnimation();
+    }
+
+    private void updateFrameDuration(){
+        if(damage>=75) {
+            getAnimation().setFrameDuration(0.025f);
+        } else if(damage>=50){
+            getAnimation().setFrameDuration(0.05f);
+        } else if(damage>=25){
+            getAnimation().setFrameDuration(0.075f);
+        }else{
+            getAnimation().setFrameDuration(0.1f);
+        }
     }
 
     private void updateAnimation()
@@ -100,7 +114,8 @@ public class Reactor extends AbstractActor{
         if(temperature <6000 && damage==100){
             setAnimation(extinguishedAnimation);
         }
-        if(damage>=75) {
+        updateFrameDuration();
+        /*if(damage>=75) {
             getAnimation().setFrameDuration(0.025f);
         } else if(damage>=50){
             getAnimation().setFrameDuration(0.05f);
@@ -108,63 +123,87 @@ public class Reactor extends AbstractActor{
             getAnimation().setFrameDuration(0.075f);
         }else{
             getAnimation().setFrameDuration(0.1f);
-        }
+        }*/
     }
 
-    public void repairWith(Hammer hammer)
+    public boolean repair()
     {
-        if(hammer == null || this.damage == 100)
+        if(this.damage == 100)
         {
-            return;
+            return false;
         }
 
         damage=Math.max(0,damage-50);
         temperature = (int)Math.max(2000,2000+damage*40);
         updateAnimation();
-        hammer.use();
+        return true;
     }
 
+    @Override
     public void turnOn(){
         status=true;
         updateAnimation();
-        if(this.light!=null) {
-            this.light.setElectricityFlow(true);
+        for (EnergyConsumer consumer :devices)
+        {
+            consumer.setPowered(true);
         }
+        /*if(this.light!=null) {
+            this.light.setPowered(true);
+        }*/
     }
 
+    @Override
     public void turnOff(){
         status=false;
         updateAnimation();
-        if(this.light!=null) {
-            this.light.setElectricityFlow(false);
+        for (EnergyConsumer consumer :devices)
+        {
+            consumer.setPowered(false);
         }
+        /*if(this.light!=null) {
+            this.light.setPowered(false);
+        }*/
     }
-    public boolean isRunning(){
+
+    @Override
+    public boolean isOn(){
         return status;
     }
-    public void addLight(Light light){
-        if(this.light!=null) {
-            return;
-        }
-        this.light=light;
+    public void addDevice(Light light){
+        this.devices.add(light);
         if(this.status==true&&this.getDamage()<100) {
-            this.light.setElectricityFlow(true);
+            light.setPowered(true);
         } else {
-            this.light.setElectricityFlow(false);
+            light.setPowered(false);
         }
     }
 
-    public void removeLight(){
-        this.light.setElectricityFlow(false);
-        this.light=null;
+    public void addDevice(Computer computer){
+        this.devices.add(computer);
+        if(this.status==true&&this.getDamage()<100) {
+            computer.setPowered(true);
+        } else {
+            computer.setPowered(false);
+        }
     }
 
-    public void extinguishWith(FireExtinguisher fireExtinguisher){
+    public void removeDevice(Light light){
+        light.setPowered(false);
+        this.devices.remove(light);
+    }
+
+    public void removeDevice(Computer computer){
+        computer.setPowered(false);
+        this.devices.remove(computer);
+    }
+
+    public boolean extinguish(){
         if(this.damage==100){
-            fireExtinguisher.use();
             this.temperature=4000;
             updateAnimation();
+            return true;
         }
+        return false;
     }
 
     @Override

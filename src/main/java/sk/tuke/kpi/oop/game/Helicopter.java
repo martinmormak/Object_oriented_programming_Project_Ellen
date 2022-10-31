@@ -1,7 +1,5 @@
 package sk.tuke.kpi.oop.game;
 
-import org.jetbrains.annotations.NotNull;
-import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.Player;
@@ -25,6 +23,7 @@ public class Helicopter extends AbstractActor {
         }else {
             status = false;
         }
+        new Loop<>(new Invoke<>(this::move)).scheduleFor(this);
     }
     public void move(){
         if(player!=null&&status) {
@@ -43,9 +42,9 @@ public class Helicopter extends AbstractActor {
             }
         }
     }
-    @Override
+    /*@Override
     public void addedToScene(@NotNull Scene scene){
         super.addedToScene(scene);
         new Loop<>(new Invoke<>(this::move)).scheduleFor(this);
-    }
+    }*/
 }
