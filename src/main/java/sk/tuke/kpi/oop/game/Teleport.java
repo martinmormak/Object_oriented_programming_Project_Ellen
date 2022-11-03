@@ -9,16 +9,20 @@ import sk.tuke.kpi.gamelib.framework.Player;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class Teleport extends AbstractActor {
     private Animation normalAnimation;
     private Teleport destination;
-    private boolean active;
+    private List<Player> teleportedPlayers;
 
     public Teleport(){
         this.normalAnimation=new Animation("sprites/lift.png");
         setAnimation(normalAnimation);
         destination=null;
-        active =true;
+        this.teleportedPlayers =new ArrayList<>();
     }
 
     public Teleport getDestination() {
@@ -34,37 +38,40 @@ public class Teleport extends AbstractActor {
             (player.getPosX()+player.getWidth()/2)<this.getPosX()+this.getWidth()&&(player.getPosY()+player.getHeight()/2)<this.getPosY()+this.getHeight()){
             return true;
         }
-        this.setActive(true);
         return false;
-    }
-
-    /*public boolean isInDestination(Player player){
-        if((player.getPosX()+player.getWidth()/2)>destination.getPosX()&&(player.getPosY()+player.getHeight()/2)>destination.getPosY()&&
-            (player.getPosX()+player.getWidth()/2)<destination.getPosX()+destination.getWidth()&&(player.getPosY()+player.getHeight()/2)<destination.getPosY()+destination.getHeight()){
-            return true;
-        }
-        return false;
-    }*/
-    public void setActive(boolean active){
-        this.active=active;
     }
     public void controlTeleport() {
         for(Actor actor:getScene().getActors()){
-            if(actor instanceof Player&&isInRadius((Player) actor))
-            {
+            if(actor instanceof Player&&isInRadius((Player) actor)) {
                 teleportPlayer((Player) actor);
             }
         }
     }
+    public void controlEnteredPlayers(){
+        /*List<Player> copy =new ArrayList<>();
+        copy.removeAll(copy);
+        copy.addAll(teleportedPlayers);
+        for(Player player:copy) {
+            if(!isInRadius(player)){
+                teleportedPlayers.remove(player);
+            }
+        }*/
+        this.teleportedPlayers = this.teleportedPlayers.stream().filter(p -> this.isInRadius(p)).collect(Collectors.toList());
+    }
+    public boolean isInList(Player player){
+        for(Player pla: teleportedPlayers) {
+            if(pla==player){
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void teleportPlayer(Player player) {
-        if(isInRadius(player)&&this.destination!=null&&this.active)
+        if(isInRadius(player)&&this.destination!=null&&!isInList(player))
         {
-            this.destination.setActive(false);
+            destination.teleportedPlayers.add(player);
             player.setPosition((this.destination.getPosX()+this.destination.getWidth()/2)-player.getWidth()/2,(this.destination.getPosY()+this.destination.getHeight()/2)-player.getHeight()/2);
-            /*while (this.isInDestination(player)) {
-            }
-            this.destination.setActive(true);*/
         }
     }
 
@@ -72,5 +79,6 @@ public class Teleport extends AbstractActor {
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);
         new  Loop<>(new Invoke<>(this::controlTeleport)).scheduleFor(this);
+        new  Loop<>(new Invoke<>(this::controlEnteredPlayers)).scheduleFor(this);
     }
 }
