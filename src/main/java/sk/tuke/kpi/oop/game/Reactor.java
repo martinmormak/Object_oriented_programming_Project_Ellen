@@ -77,7 +77,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
     }
 
     public void decreaseTemperature(int decrement){
-        if(decrement > 0&&damage < 100) {
+        if(decrement > 0&&damage < 100&&status==true) {
             if (damage < 50) {
                 temperature = temperature - decrement;
             } else {
@@ -111,13 +111,13 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         } else if (temperature < 4000) {
             setAnimation(normalAnimation);
         }
+        if(status==false) {
+            setAnimation(offAnimation);
+        }
         if(temperature <6000 && damage==100){
             setAnimation(extinguishedAnimation);
         }
         updateFrameDuration();
-        if(status==false) {
-            setAnimation(offAnimation);
-        }
         /*if(damage>=75) {
             getAnimation().setFrameDuration(0.025f);
         } else if(damage>=50){
@@ -135,7 +135,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         {
             return false;
         }
-        if(temperature<2000) {
+        if(temperature>=2000) {
             damage = Math.max(0, damage - 50);
             temperature = (int) Math.max(2000, 2000 + damage * 40);
             updateAnimation();
@@ -160,7 +160,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
 
     @Override
     public void turnOff(){
-        status=false;
+        this.status=false;
         updateAnimation();
         for (EnergyConsumer consumer :devices)
         {
@@ -175,23 +175,32 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
     public boolean isOn(){
         return status;
     }
-    public void addDevice(Light light){
+
+    public void addDevice(EnergyConsumer energyConsumer){
+        this.devices.add(energyConsumer);
+        if(this.status==true&&this.getDamage()<100) {
+            energyConsumer.setPowered(true);
+        } else {
+            energyConsumer.setPowered(false);
+        }
+    }
+    /*public void addDevice(Light light){
         this.devices.add(light);
         if(this.status==true&&this.getDamage()<100) {
             light.setPowered(true);
         } else {
             light.setPowered(false);
         }
-    }
+    }*/
 
-    public void addDevice(Computer computer){
+    /*public void addDevice(Computer computer){
         this.devices.add(computer);
         if(this.status==true&&this.getDamage()<100) {
             computer.setPowered(true);
         } else {
             computer.setPowered(false);
         }
-    }
+    }*/
 
     public void removeDevice(Light light){
         light.setPowered(false);

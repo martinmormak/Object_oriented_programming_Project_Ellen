@@ -22,7 +22,7 @@ public class PowerSwitch extends AbstractActor {
             reactor.turnOn();
         }
     }*/
-    public Switchable getDavice()
+    public Switchable getDevice()
     {
         return device;
     }
