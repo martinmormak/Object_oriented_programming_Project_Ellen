@@ -13,14 +13,14 @@ public class SmartCooler extends Cooler{
     }
 
     public void toogle(){
-        if(this.reactor.getTemperature()>2500)
-        {
-            this.turnOn();
-        }
+        if(reactor!=null) {
+            if (this.reactor.getTemperature() > 2500) {
+                this.turnOn();
+            }
 
-        if(this.reactor.getTemperature()<1500)
-        {
-            this.turnOff();
+            if (this.reactor.getTemperature() < 1500) {
+                this.turnOff();
+            }
         }
     }
 

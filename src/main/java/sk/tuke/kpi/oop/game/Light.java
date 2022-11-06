@@ -26,20 +26,15 @@ public class Light extends AbstractActor implements Switchable,EnergyConsumer {
         }
     }*/
 
-    /*public void toggle(){
-        if(sw==true)
+    public void toggle(){
+        if(isOn()==true)
         {
-            sw=false;
-        } else if (sw==false)
+            turnOff();
+        } else if (isOn()==false)
         {
-            sw=true;
+            turnOn();
         }
-        if(sw==true&& powered ==true) {
-            setAnimation(onLightAnimation);
-        }else {
-            setAnimation(offLightAnimation);
-        }
-    }*/
+    }
 
     @Override
     public void turnOn() {

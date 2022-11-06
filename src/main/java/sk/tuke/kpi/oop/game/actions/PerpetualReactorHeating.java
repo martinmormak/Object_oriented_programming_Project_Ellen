@@ -12,6 +12,8 @@ public class PerpetualReactorHeating extends AbstractAction<Reactor> {
 
     @Override
     public void execute(float deltaTime) {
-        getActor().increaseTemperature(this.temperatureIncrease);
+        if(getActor()!=null) {
+            getActor().increaseTemperature(this.temperatureIncrease);
+        }
     }
 }

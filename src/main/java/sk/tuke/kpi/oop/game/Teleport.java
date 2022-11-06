@@ -14,12 +14,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class Teleport extends AbstractActor {
-    private Animation normalAnimation;
+    //private Animation normalAnimation;
     private Teleport destination;
     private List<Player> teleportedPlayers;
 
     public Teleport(){
-        this.normalAnimation=new Animation("sprites/lift.png");
+        Animation normalAnimation;
+        normalAnimation=new Animation("sprites/lift.png");
         setAnimation(normalAnimation);
         destination=null;
         this.teleportedPlayers =new ArrayList<>();

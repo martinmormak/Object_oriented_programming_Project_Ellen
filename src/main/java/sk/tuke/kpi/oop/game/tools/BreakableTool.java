@@ -10,7 +10,7 @@ public abstract class BreakableTool <A extends Actor> extends AbstractActor impl
         this.remainingUses=remainingUses;
     }
 
-    public int getNumUses() {
+    public int getRemainingUses() {//getNumUses
         return this.remainingUses;
     }
 
@@ -21,7 +21,7 @@ public abstract class BreakableTool <A extends Actor> extends AbstractActor impl
             return;
         }
         this.remainingUses--;
-        if(getNumUses()==0) {
+        if(getRemainingUses()==0) {
             getScene().removeActor(this);
         }
     }

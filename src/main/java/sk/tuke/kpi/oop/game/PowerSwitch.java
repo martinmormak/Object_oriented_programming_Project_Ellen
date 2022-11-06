@@ -4,11 +4,12 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class PowerSwitch extends AbstractActor {
-    private Animation controllerAnimation;
+    //private Animation controllerAnimation;
     private Switchable device;
 
     public PowerSwitch(Switchable switchable) {
-        this.controllerAnimation = new Animation("sprites/switch.png");
+        Animation controllerAnimation;
+        controllerAnimation = new Animation("sprites/switch.png");
         setAnimation(controllerAnimation);
         this.device=switchable;
     }
@@ -27,10 +28,14 @@ public class PowerSwitch extends AbstractActor {
     }
     public void switchOn()
     {
-        device.turnOn();
+        if(device!=null) {
+            device.turnOn();
+        }
     }
     public void switchOff()
     {
-        device.turnOff();
+        if(device!=null) {
+            device.turnOff();
+        }
     }
 }

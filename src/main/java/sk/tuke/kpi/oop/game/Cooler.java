@@ -35,7 +35,7 @@ public class Cooler extends AbstractActor implements Switchable {
         return status;
     }
     private void coolReactor(){
-        if(this.status) {
+        if(this.status&&reactor!=null) {
             reactor.decreaseTemperature(1);
         }
     }

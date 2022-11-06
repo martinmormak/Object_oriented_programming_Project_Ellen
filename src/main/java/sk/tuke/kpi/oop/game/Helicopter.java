@@ -7,12 +7,13 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 
 public class Helicopter extends AbstractActor {
-    private Animation normalAnimation;
+    //private Animation normalAnimation;
     private Player player;
     private boolean status;
 
     public Helicopter(){
-        this.normalAnimation = new Animation("sprites/heli.png", 64, 64, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
+        Animation normalAnimation;
+        normalAnimation = new Animation("sprites/heli.png", 64, 64, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         setAnimation(normalAnimation);
         player=null;
     }

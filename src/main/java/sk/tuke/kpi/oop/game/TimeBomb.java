@@ -9,12 +9,13 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 public class TimeBomb extends AbstractActor {
     private float time;
     private boolean activated;
-    private Animation normalAnimation;
+    //private Animation normalAnimation;
     private Animation activatedAnimation;
     private Animation explosionAnimation;
     public TimeBomb(float time){
+        Animation normalAnimation;
         this.time=time;
-        this.normalAnimation=new Animation("sprites/bomb.png");
+        normalAnimation=new Animation("sprites/bomb.png");
         this.activatedAnimation=new Animation("sprites/bomb_activated.png",16,16,0.5f,Animation.PlayMode.LOOP);
         this.explosionAnimation=new Animation("sprites/small_explosion.png",16,16,0.5f, Animation.PlayMode.ONCE);
         setAnimation(normalAnimation);

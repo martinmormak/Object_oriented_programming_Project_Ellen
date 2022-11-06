@@ -59,6 +59,9 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
             if (temperature > 2000&&inc > 0&&dmg>damage) {
                 damage=Math.min(100,dmg);
             }
+            if(damage==100){
+                turnOff();
+            }
             /*if (temperature > 2000&&inc > 0) {
                 dmg = (int) Math.ceil((temperature - 2000) * 0.025);
                 if (dmg > damage) {
@@ -108,13 +111,13 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         } else if (temperature < 4000) {
             setAnimation(normalAnimation);
         }
-        if(status==false) {
-            setAnimation(offAnimation);
-        }
         if(temperature <6000 && damage==100){
             setAnimation(extinguishedAnimation);
         }
         updateFrameDuration();
+        if(status==false) {
+            setAnimation(offAnimation);
+        }
         /*if(damage>=75) {
             getAnimation().setFrameDuration(0.025f);
         } else if(damage>=50){
@@ -132,24 +135,27 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         {
             return false;
         }
-
-        damage=Math.max(0,damage-50);
-        temperature = (int)Math.max(2000,2000+damage*40);
-        updateAnimation();
-        return true;
+        if(temperature<2000) {
+            damage = Math.max(0, damage - 50);
+            temperature = (int) Math.max(2000, 2000 + damage * 40);
+            updateAnimation();
+            return true;
+        }
+        return false;
     }
 
     @Override
     public void turnOn(){
-        status=true;
-        updateAnimation();
-        for (EnergyConsumer consumer :devices)
-        {
-            consumer.setPowered(true);
+        if(damage<100) {
+            status = true;
+            updateAnimation();
+            for (EnergyConsumer consumer : devices) {
+                consumer.setPowered(true);
+            }
+            /*if(this.light!=null) {
+                this.light.setPowered(true);
+            }*/
         }
-        /*if(this.light!=null) {
-            this.light.setPowered(true);
-        }*/
     }
 
     @Override
