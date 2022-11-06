@@ -4,15 +4,16 @@ import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
 
 public class Hammer extends BreakableTool<Reactor> {
-    private Animation hammerAnimation;
+    //private Animation hammerAnimation;
 
     public Hammer(){
         this(1);
     }
     public Hammer(int uses){
         super(uses);
-        this.hammerAnimation=new Animation("sprites/hammer.png");
-        setAnimation(this.hammerAnimation);
+        Animation hammerAnimation;
+        hammerAnimation=new Animation("sprites/hammer.png");
+        setAnimation(hammerAnimation);
     }
     @Override
     public void useWith(Reactor reactor){
