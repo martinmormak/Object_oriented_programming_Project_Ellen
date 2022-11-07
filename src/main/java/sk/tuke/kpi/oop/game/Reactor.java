@@ -72,8 +72,8 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
                     turnOff();
                 }
             }*/
+            updateAnimation();
         }
-        updateAnimation();
     }
 
     public void decreaseTemperature(int decrement){
@@ -86,8 +86,8 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
             if (temperature < 0) {
                 temperature = 0;
             }
+            updateAnimation();
         }
-        updateAnimation();
     }
 
     private void updateFrameDuration(){
@@ -104,14 +104,14 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
 
     private void updateAnimation()
     {
-        if(this.temperature >= 6000){
+        if(this.damage == 100){
             this.setAnimation(this.brokenAnimation);
         }else if (this.temperature > 4000) {
             this.setAnimation(this.hotAnimation);
         } else if (this.temperature < 4000) {
             this.setAnimation(this.normalAnimation);
         }
-        if(this.status==false) {
+        if(this.status==false&&this.damage < 100) {
             this.setAnimation(this.offAnimation);
         }
         if(this.temperature <6000 && this.damage==100){
