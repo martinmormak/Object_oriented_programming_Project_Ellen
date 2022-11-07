@@ -104,18 +104,18 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
 
     private void updateAnimation()
     {
-        if(temperature >= 6000){
-            setAnimation(brokenAnimation);
-        }else if (temperature > 4000) {
-            setAnimation(hotAnimation);
-        } else if (temperature < 4000) {
-            setAnimation(normalAnimation);
+        if(this.temperature >= 6000){
+            this.setAnimation(this.brokenAnimation);
+        }else if (this.temperature > 4000) {
+            this.setAnimation(this.hotAnimation);
+        } else if (this.temperature < 4000) {
+            this.setAnimation(this.normalAnimation);
         }
-        if(status==false) {
-            setAnimation(offAnimation);
+        if(this.status==false) {
+            this.setAnimation(this.offAnimation);
         }
-        if(temperature <6000 && damage==100){
-            setAnimation(extinguishedAnimation);
+        if(this.temperature <6000 && this.damage==100){
+            this.setAnimation(this.extinguishedAnimation);
         }
         updateFrameDuration();
         /*if(damage>=75) {
@@ -202,15 +202,20 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         }
     }*/
 
-    public void removeDevice(Light light){
-        light.setPowered(false);
-        this.devices.remove(light);
+    public void removeDevice(EnergyConsumer energyConsumer){
+        energyConsumer.setPowered(false);
+        this.devices.remove(energyConsumer);
     }
 
-    public void removeDevice(Computer computer){
+    /*public void removeDevice(Light light){
+        light.setPowered(false);
+        this.devices.remove(light);
+    }*/
+
+    /*public void removeDevice(Computer computer){
         computer.setPowered(false);
         this.devices.remove(computer);
-    }
+    }*/
 
     public boolean extinguish(){
         if(this.damage==100){
