@@ -161,7 +161,9 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
     @Override
     public void turnOff(){
         this.status=false;
-        updateAnimation();
+        //updateAnimation();
+        this.setAnimation(this.offAnimation);
+        updateFrameDuration();
         for (EnergyConsumer consumer :devices)
         {
             consumer.setPowered(false);

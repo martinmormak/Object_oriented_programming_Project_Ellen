@@ -51,8 +51,8 @@ public class Teleport extends AbstractActor {
     }
     public void controlTeleport() {
         for(Actor actor:getScene().getActors()){
-            if(actor instanceof Player&&isInRadius((Player) actor)) {
-                teleportPlayer((Player) actor);
+            if(actor instanceof Player&&isInRadius((Player) actor)&&this.destination!=null&&!isInList((Player) actor)) {
+                this.destination.teleportPlayer((Player) actor);
             }
         }
     }
@@ -77,11 +77,13 @@ public class Teleport extends AbstractActor {
     }
 
     public void teleportPlayer(Player player) {
-        if(isInRadius(player)&&this.destination!=null&&!isInList(player))
+        /*if(isInRadius(player)&&this.destination!=null&&!isInList(player))
         {
             destination.teleportedPlayers.add(player);
             player.setPosition((this.destination.getPosX()+this.destination.getWidth()/2)-player.getWidth()/2,(this.destination.getPosY()+this.destination.getHeight()/2)-player.getHeight()/2);
-        }
+        }*/
+        this.teleportedPlayers.add(player);
+        player.setPosition((this.getPosX()+this.getWidth()/2)-player.getWidth()/2,(this.getPosY()+this.getHeight()/2)-player.getHeight()/2);
     }
 
     @Override
