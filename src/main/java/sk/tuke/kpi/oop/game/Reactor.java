@@ -29,7 +29,7 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
         this.hotAnimation = new Animation("sprites/reactor_hot.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.brokenAnimation = new Animation("sprites/reactor_broken.png", 80, 80, 0.1f, Animation.PlayMode.LOOP_PINGPONG);
         this.extinguishedAnimation = new Animation("sprites/reactor_extinguished.png");
-        setAnimation(normalAnimation);
+        setAnimation(offAnimation);
         devices = new HashSet<>();
     }
 
@@ -161,9 +161,9 @@ public class Reactor extends AbstractActor implements Switchable, Repairable{
     @Override
     public void turnOff(){
         this.status=false;
-        //updateAnimation();
-        this.setAnimation(this.offAnimation);
-        updateFrameDuration();
+        updateAnimation();
+        /*this.setAnimation(this.offAnimation);
+        updateFrameDuration();*/
         for (EnergyConsumer consumer :devices)
         {
             consumer.setPowered(false);
