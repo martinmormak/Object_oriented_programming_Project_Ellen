@@ -23,11 +23,6 @@ public class ChainBomb extends TimeBomb{
     @Override
     public void detonate() {
         super.detonate();
-        /*for(Actor actor:getScene().getActors()){
-            if(actor instanceof ChainBomb&&actor!=this&&isInRadius(actor)&&!((ChainBomb) actor).isActivated()) {
-                ((ChainBomb) actor).activate();
-            }
-        }*/
         Ellipse2D.Float ellipseFloat=new Ellipse2D.Float(this.getPosX()-50, this.getPosY()-50, 100,100);
         for(Actor actor:getScene().getActors()){
             if(actor instanceof ChainBomb&&actor!=this&&!((ChainBomb) actor).isActivated()) {
@@ -37,5 +32,10 @@ public class ChainBomb extends TimeBomb{
                 }
             }
         }
+        /*for(Actor actor:getScene().getActors()){
+            if(actor instanceof ChainBomb&&actor!=this&&isInRadius(actor)&&!((ChainBomb) actor).isActivated()) {
+                ((ChainBomb) actor).activate();
+            }
+        }*/
     }
 }
