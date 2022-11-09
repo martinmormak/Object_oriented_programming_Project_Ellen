@@ -51,8 +51,8 @@ public class Teleport extends AbstractActor {
     }
     public void controlTeleport() {
         for(Actor actor:getScene().getActors()){
-            if(actor instanceof Player&&isInRadius((Player) actor)&&this.destination!=null&&!isInList((Player) actor)) {
-                this.destination.teleportPlayer((Player) actor);
+            if(actor instanceof Player&&isInRadius((Player) actor)&&this.getDestination()!=null&&!isInList((Player) actor)) {
+                this.getDestination().teleportPlayer((Player) actor);
             }
         }
     }

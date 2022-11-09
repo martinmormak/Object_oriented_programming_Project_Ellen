@@ -47,13 +47,28 @@ public class Gameplay extends Scenario {
         scene.addActor(defectivelight, 200, 380);
         Wrench wrench = new Wrench();
         scene.addActor(wrench, 100, 380);
-        Teleport teleport1 = new Teleport();
-        scene.addActor(teleport1, 60, 250);
-        Teleport teleport2 = new Teleport();
-        scene.addActor(teleport2, 250, 250);
-        teleport1.setDestination(teleport2);
+        //teleport1.setDestination(teleport2);
         Teleport teleport3 = new Teleport();
         scene.addActor(teleport3, 250, 60);
-        teleport2.setDestination(teleport3);
+        //teleport2.setDestination(teleport3);
+        Teleport teleport2 = new Teleport(teleport3);
+        scene.addActor(teleport2, 250, 250);
+        Teleport teleport1 = new Teleport(teleport2);
+        scene.addActor(teleport1, 60, 250);
+        ChainBomb chainBomb1 = new ChainBomb(10);
+        //scene.addActor(chainBomb1, 292, 292);
+        scene.addActor(chainBomb1, 292, 292);
+        ChainBomb chainBomb2 = new ChainBomb(10);
+        //scene.addActor(chainBomb2, 292, 350);
+        scene.addActor(chainBomb2, 292, 349);
+        ChainBomb chainBomb3 = new ChainBomb(10);
+        //scene.addActor(chainBomb3, 292, 234);
+        scene.addActor(chainBomb3, 292, 235);
+        ChainBomb chainBomb4 = new ChainBomb(10);
+        //scene.addActor(chainBomb4, 234, 292);
+        scene.addActor(chainBomb4, 235, 292);
+        ChainBomb chainBomb5 = new ChainBomb(10);
+        //scene.addActor(chainBomb5, 350, 292);
+        scene.addActor(chainBomb5, 349, 292);
     }
 }
