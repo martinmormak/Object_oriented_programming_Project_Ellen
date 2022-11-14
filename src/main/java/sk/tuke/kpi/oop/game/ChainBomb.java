@@ -27,7 +27,7 @@ public class ChainBomb extends TimeBomb {
         for(Actor actor:getScene().getActors()){
             if(actor instanceof ChainBomb&&actor!=this&&!((ChainBomb) actor).isActivated()) {
                 Rectangle2D.Float rectangleFloat=new Rectangle2D.Float(actor.getPosX(),actor.getPosY(),actor.getWidth(),actor.getHeight());
-                if(ellipseFloat.intersects(rectangleFloat)) {
+                if(ellipseFloat.intersects(rectangleFloat)) {//contains
                     ((ChainBomb) actor).activate();
                 }
             }
