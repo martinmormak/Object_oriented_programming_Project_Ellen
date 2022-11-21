@@ -15,7 +15,7 @@ public class TimeBomb extends AbstractActor {
     public TimeBomb(float time){
         Animation normalAnimation;
         this.time=time;
-        normalAnimation=new Animation("sprites/bomb.png");
+        normalAnimation=new Animation("sprites/bomb.png",16,16);
         this.activatedAnimation=new Animation("sprites/bomb_activated.png",16,16,0.5f,Animation.PlayMode.LOOP);
         this.explosionAnimation=new Animation("sprites/small_explosion.png",16,16,0.5f, Animation.PlayMode.ONCE);
         setAnimation(normalAnimation);

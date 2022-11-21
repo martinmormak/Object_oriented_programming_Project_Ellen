@@ -9,7 +9,7 @@ public class PowerSwitch extends AbstractActor {
 
     public PowerSwitch(Switchable switchable) {
         Animation controllerAnimation;
-        controllerAnimation = new Animation("sprites/switch.png");
+        controllerAnimation = new Animation("sprites/switch.png",16,16);
         setAnimation(controllerAnimation);
         this.device=switchable;
     }

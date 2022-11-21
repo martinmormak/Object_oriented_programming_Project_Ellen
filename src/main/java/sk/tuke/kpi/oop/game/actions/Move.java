@@ -3,10 +3,10 @@ package sk.tuke.kpi.oop.game.actions;
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.actions.Action;
-import sk.tuke.kpi.oop.game.characters.Direction;
-import sk.tuke.kpi.oop.game.characters.Movable;
+import sk.tuke.kpi.oop.game.Direction;
+import sk.tuke.kpi.oop.game.Movable;
 
-public class Move<M extends Actor> implements Action<Movable> {
+public class Move<A extends Actor> implements Action<Movable> {
     private Direction direction;
     private Actor actor;
     private float duration;
@@ -39,7 +39,6 @@ public class Move<M extends Actor> implements Action<Movable> {
         done=true;
     }
 
-    //start of ?
     @Override
     public @Nullable Movable getActor() {
         return (Movable) actor;
@@ -95,5 +94,4 @@ public class Move<M extends Actor> implements Action<Movable> {
     {
         getActor().setPosition(getActor().getPosX()+getActor().getSpeed()*this.direction.getDx(), actor.getPosY()+getActor().getSpeed()*this.direction.getDy());
     }*/
-    //end of ?
 }

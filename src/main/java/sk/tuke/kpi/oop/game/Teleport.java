@@ -20,7 +20,7 @@ public class Teleport extends AbstractActor {
 
     public Teleport(){
         Animation normalAnimation;
-        normalAnimation=new Animation("sprites/lift.png");
+        normalAnimation=new Animation("sprites/lift.png",48,48);
         setAnimation(normalAnimation);
         destination=null;
         this.teleportedPlayers =new ArrayList<>();
@@ -28,7 +28,7 @@ public class Teleport extends AbstractActor {
 
     public Teleport(Teleport destination){
         Animation normalAnimation;
-        normalAnimation=new Animation("sprites/lift.png");
+        normalAnimation=new Animation("sprites/lift.png",48,48);
         setAnimation(normalAnimation);
         this.destination=destination;
         this.teleportedPlayers =new ArrayList<>();

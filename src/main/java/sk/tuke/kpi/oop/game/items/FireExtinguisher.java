@@ -1,15 +1,15 @@
-package sk.tuke.kpi.oop.game.tools;
+package sk.tuke.kpi.oop.game.items;
 
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Reactor;
 
-public class FireExtinguisher extends BreakableTool<Reactor> {
+public class FireExtinguisher extends BreakableTool<Reactor> implements Collectible {
     //private Animation fireExtinguisherAnimation;
 
     public FireExtinguisher(){
         super(1);
         Animation fireExtinguisherAnimation;
-        fireExtinguisherAnimation = new Animation("sprites/extinguisher.png");
+        fireExtinguisherAnimation = new Animation("sprites/extinguisher.png",16,16);//wrong width and height
         setAnimation(fireExtinguisherAnimation);
     }
     @Override

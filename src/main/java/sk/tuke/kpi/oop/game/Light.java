@@ -10,8 +10,8 @@ public class Light extends AbstractActor implements Switchable,EnergyConsumer {
     private boolean powered;
 
     public Light() {
-        this.onLightAnimation = new Animation("sprites/light_on.png");
-        this.offLightAnimation = new Animation("sprites/light_off.png");
+        this.onLightAnimation = new Animation("sprites/light_on.png",16,16);
+        this.offLightAnimation = new Animation("sprites/light_off.png",16,16);
         setAnimation(offLightAnimation);
         sw=false;
         powered =false;

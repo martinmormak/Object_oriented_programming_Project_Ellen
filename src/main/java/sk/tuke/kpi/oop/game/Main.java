@@ -2,10 +2,8 @@ package sk.tuke.kpi.oop.game;
 
 import sk.tuke.kpi.gamelib.*;
 import sk.tuke.kpi.gamelib.backends.lwjgl.LwjglBackend;
-//import sk.tuke.kpi.gamelib.inspector.InspectableScene;
 import sk.tuke.kpi.oop.game.scenarios.FirstSteps;
 
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
