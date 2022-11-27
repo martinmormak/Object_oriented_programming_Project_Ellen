@@ -6,6 +6,9 @@ import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.items.Collectible;
 
 public class Take <K extends Keeper> extends AbstractAction<Keeper> {
+    public Take(){
+        super();
+    }
     @Override
     public void execute(float deltaTime) {
         if(getActor()!=null) {
@@ -14,12 +17,12 @@ public class Take <K extends Keeper> extends AbstractAction<Keeper> {
                     try {
                         getActor().getBackpack().add((Collectible) actor);
                         getActor().getScene().removeActor(actor);
-                        setDone(true);
                     } catch (Exception ex) {
                         getActor().getScene().getOverlay().drawText(ex.getMessage(), 0, 0).showFor(2);
                     }
                 }
             }
         }
+        setDone(true);
     }
 }

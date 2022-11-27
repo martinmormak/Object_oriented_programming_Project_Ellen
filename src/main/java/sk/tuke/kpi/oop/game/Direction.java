@@ -30,14 +30,26 @@ public enum Direction {
 
     public Direction combine(Direction other){
         if (this==other)return this;
+        int combineY=this.getDy()+other.getDy();
+        int combineX=this.getDx()+other.getDx();
+        if(combineY>1){
+            combineY=1;
+        }else if (combineY<-1){
+            combineY=-1;
+        }
+        if(combineX>1){
+            combineX=1;
+        }else if (combineX<-1){
+            combineX=-1;
+        }
         for(Direction direction:Direction.values()){
-            if(direction.getDy()==Math.min(1,this.getDy()+other.getDy())&&direction.getDx()==Math.min(1,this.getDx()+other.getDx())){
+            if(direction.getDy()==combineY&&direction.getDx()==combineX){
                 return direction;
             }
         }
         return NONE;
     }
-    public Direction fromAngle(float angle){
+    public static Direction fromAngle(float angle){
         /*while (angle>360){
             angle=angle-360;
         }
