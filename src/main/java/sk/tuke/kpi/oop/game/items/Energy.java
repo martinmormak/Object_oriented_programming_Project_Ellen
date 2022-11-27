@@ -7,6 +7,7 @@ import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.actions.Use;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 
 public class Energy extends AbstractActor implements Usable<Ripley>{
@@ -19,16 +20,23 @@ public class Energy extends AbstractActor implements Usable<Ripley>{
     public void controlEnergy() {
         for(Actor actor:getScene().getActors()){
             if(actor instanceof Ripley &&super.intersects(actor)) {
-                this.useWith((Ripley) actor);
+                new Use<>(this).scheduleFor((Ripley) actor);
+                //this.useWith((Ripley) actor);
             }
         }
     }
     @Override
     public void useWith(Ripley ripley) {
+        if(ripley==null)return;
         if(ripley.getEnergy()<100) {
             ripley.setEnergy(100);
             getScene().removeActor(this);
         }
+    }
+
+    @Override
+    public Class<Ripley> getUsingActorClass() {
+        return Ripley.class;
     }
 
     @Override

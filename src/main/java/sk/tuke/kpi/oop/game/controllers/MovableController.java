@@ -1,6 +1,5 @@
 package sk.tuke.kpi.oop.game.controllers;
 
-import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
 import sk.tuke.kpi.oop.game.actions.Move;
@@ -37,15 +36,16 @@ public class MovableController implements KeyboardListener {
     }
 
     @Override
-    public void keyPressed(Input.@NotNull Key key) {
+    public void keyPressed(Input.Key key) {//Input.@NotNull Key key
         KeyboardListener.super.keyPressed(key);
+        if(this.movable==null)return;
         if(keyDirectionMap.containsKey(key)) {
             if(move!=null) {
                 move.stop();
             }
             directions.add(keyDirectionMap.get(key));
-            Direction direction=Direction.NONE;
-            if((direction=updateDirection())!=Direction.NONE) {
+            Direction direction=updateDirection();
+            if(direction!=Direction.NONE) {
                 this.move = new Move<Movable>(direction, 1000);
                 move.scheduleFor(movable);
             }
@@ -53,23 +53,23 @@ public class MovableController implements KeyboardListener {
     }
 
     @Override
-    public void keyReleased(Input.@NotNull Key key) {
+    public void keyReleased(Input.Key key) {//Input.@NotNull Key key
         KeyboardListener.super.keyReleased(key);
+        if(this.movable==null)return;
         if(keyDirectionMap.containsKey(key)){
             directions.remove(keyDirectionMap.get(key));
-            if(move!=null){
-                if(directions.isEmpty()==true) {
+            if(move==null)return;
+            if(directions.isEmpty()==true) {
+                move.reset();
+                move.stop();
+            }
+            else{
+                Direction direction=updateDirection();
+                if(direction!=Direction.NONE) {
                     move.reset();
                     move.stop();
-                }
-                else{
-                    Direction direction=Direction.NONE;
-                    if((direction=updateDirection())!=Direction.NONE) {
-                        move.reset();
-                        move.stop();
-                        this.move = new Move<Movable>(direction, 1000);
-                        move.scheduleFor(movable);
-                    }
+                    this.move = new Move<Movable>(direction, 1000);
+                    move.scheduleFor(movable);
                 }
             }
         }

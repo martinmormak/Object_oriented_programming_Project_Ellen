@@ -16,4 +16,9 @@ public class Wrench extends BreakableTool<DefectiveLight> implements Collectible
         if(light==null)return;
         if(light.repair()){super.useWith(light);}
     }
+
+    @Override
+    public Class<DefectiveLight> getUsingActorClass() {
+        return DefectiveLight.class;
+    }
 }

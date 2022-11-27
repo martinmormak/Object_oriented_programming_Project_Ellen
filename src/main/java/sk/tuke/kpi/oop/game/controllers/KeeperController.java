@@ -1,15 +1,15 @@
 package sk.tuke.kpi.oop.game.controllers;
 
-import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Input;
 import sk.tuke.kpi.gamelib.KeyboardListener;
-import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Keeper;
-import sk.tuke.kpi.oop.game.Movable;
+import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.actions.Drop;
-import sk.tuke.kpi.oop.game.actions.Move;
 import sk.tuke.kpi.oop.game.actions.Shift;
 import sk.tuke.kpi.oop.game.actions.Take;
+import sk.tuke.kpi.oop.game.actions.Use;
+import sk.tuke.kpi.oop.game.items.Usable;
+import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +20,8 @@ public class KeeperController implements KeyboardListener {
         add(Input.Key.ENTER);
         add(Input.Key.BACKSPACE);
         add(Input.Key.S);
+        add(Input.Key.U);
+        add(Input.Key.B);
     };};
 
     public KeeperController(Keeper keeper) {
@@ -27,8 +29,9 @@ public class KeeperController implements KeyboardListener {
     }
 
     @Override
-    public void keyPressed(Input.@NotNull Key key) {
+    public void keyPressed(Input.Key key){//Input.@NotNull Key key
         KeyboardListener.super.keyPressed(key);
+        if(this.keeper==null)return;
         if(action.contains(key)){
             switch (key){
                 case ENTER:{
@@ -47,6 +50,29 @@ public class KeeperController implements KeyboardListener {
                     Shift shift=new Shift();
                     shift.setActor(keeper);
                     shift.execute(0);
+                    break;
+                }
+                case U:{
+                    /*for(Actor actor: keeper.getScene().getActors()){
+                        if(actor instanceof Usable&&actor.intersects(keeper)) {
+                            new Use<>((Usable<?>)actor).scheduleForIntersectingWith(keeper);
+                            break;
+                        }
+                    }*/
+                    keeper.getScene().getActors().stream().filter(actor->actor instanceof Usable&&actor.intersects(keeper)).forEach(actor->new Use<>((Usable<?>)actor).scheduleForIntersectingWith(keeper));
+                    break;
+                }
+                case B:{
+                    /*for (Actor actor : keeper.getScene().getActors()) {
+                        if ((actor instanceof LockedDoor||actor instanceof Ventilator)&& actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable) {
+                            new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(actor);
+                            break;
+                        }
+                    }*/
+                    keeper.getScene().getActors().stream().filter(actor->(actor instanceof LockedDoor||actor instanceof Ventilator)&& actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable).forEach(actor->new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(actor));
+                    break;
+                }
+                default:{
                     break;
                 }
             }

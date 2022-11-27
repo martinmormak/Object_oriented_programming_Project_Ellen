@@ -1,7 +1,6 @@
 package sk.tuke.kpi.oop.game.scenarios;
 
 import org.jetbrains.annotations.NotNull;
-import sk.tuke.kpi.gamelib.GameApplication;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.SceneListener;
 import sk.tuke.kpi.oop.game.actions.Drop;
@@ -57,10 +56,11 @@ public class FirstSteps implements SceneListener {
 
     @Override
     public void sceneUpdating(@NotNull Scene scene) {
-        int windowHeight = scene.getGame().getWindowSetup().getHeight();
+        /*int windowHeight = scene.getGame().getWindowSetup().getHeight();
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
         scene.getGame().getOverlay().drawText(String.valueOf(ripley.getEnergy()+" || "+ ripley.getAmmo()),windowHeight,yTextPos);
-        scene.getGame().pushActorContainer(ripley.getBackpack());
+        scene.getGame().pushActorContainer(ripley.getBackpack());*/
+        ripley.showRipleyState();
         SceneListener.super.sceneUpdating(scene);
     }
 }

@@ -69,6 +69,9 @@ public class Move<A extends Actor> implements Action<Movable> {
             wasCallerdBefore=true;
         }
         getActor().setPosition(getActor().getPosX()+getActor().getSpeed()*this.direction.getDx(), actor.getPosY()+getActor().getSpeed()*this.direction.getDy());
+        if(getActor().getScene().getMap().intersectsWithWall(getActor())){
+            getActor().setPosition(getActor().getPosX()- getActor().getSpeed()*direction.getDx(), getActor().getPosY()- getActor().getSpeed()*direction.getDy());
+        }
         this.beforeDuretion=this.beforeDuretion+deltaTime;
         if(this.duration-this.beforeDuretion<1e-5)
         {
