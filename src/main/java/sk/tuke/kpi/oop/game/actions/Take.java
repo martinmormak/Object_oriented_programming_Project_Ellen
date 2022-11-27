@@ -6,9 +6,6 @@ import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.items.Collectible;
 
 public class Take <K extends Keeper> extends AbstractAction<Keeper> {
-    public Take(){
-        super();
-    }
     @Override
     public void execute(float deltaTime) {
         if(getActor()!=null) {
