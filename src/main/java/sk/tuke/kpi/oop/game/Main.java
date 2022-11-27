@@ -2,6 +2,7 @@ package sk.tuke.kpi.oop.game;
 
 import sk.tuke.kpi.gamelib.*;
 import sk.tuke.kpi.gamelib.backends.lwjgl.LwjglBackend;
+import sk.tuke.kpi.oop.game.scenarios.EscapeRoom;
 import sk.tuke.kpi.oop.game.scenarios.MissionImpossible;
 
 
@@ -15,16 +16,19 @@ public class Main {
         Game game = new GameApplication(windowSetup, new LwjglBackend());  // v pripade Mac OS bude druhy parameter "new Lwjgl2Backend()"
 
         // vytvorenie sceny pre hru
-        Scene scene = new World("mission-impossible", "maps/mission-impossible.tmx", new MissionImpossible.Factory());
+        //Scene scene = new World("mission-impossible", "maps/mission-impossible.tmx", new MissionImpossible.Factory());
+        Scene scene = new World("escape-room", "maps/escape-room.tmx", new MissionImpossible.Factory());
         //Scene scene = new World("world","maps/mission-impossible.tmx");
 
         //vytvorenie sceny pre inspector
         //Scene scene = new InspectableScene(new World("world"), List.of("sk.tuke.kpi"));
 
-        MissionImpossible missionImpossible =new MissionImpossible();
+        //MissionImpossible missionImpossible =new MissionImpossible();
+
+        EscapeRoom escapeRoom =new EscapeRoom();
 
         //pridanie scenara na scenu
-        scene.addListener(missionImpossible);
+        scene.addListener(escapeRoom);
 
         //FirstSteps firstSteps=new FirstSteps();
 

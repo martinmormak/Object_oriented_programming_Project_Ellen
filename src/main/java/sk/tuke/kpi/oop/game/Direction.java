@@ -31,10 +31,37 @@ public enum Direction {
     public Direction combine(Direction other){
         if (this==other)return this;
         for(Direction direction:Direction.values()){
-            if(direction.getDy()==this.getDy()+other.getDy()&&direction.getDx()==this.getDx()+other.getDx()){
+            if(direction.getDy()==Math.min(1,this.getDy()+other.getDy())&&direction.getDx()==Math.min(1,this.getDx()+other.getDx())){
                 return direction;
             }
         }
         return NONE;
+    }
+    public Direction fromAngle(float angle){
+        while (angle>360){
+            angle=angle-360;
+        }
+        while (angle<0){
+            angle=angle+360;
+        }
+        if (angle == 0.0) {
+            return NORTH;
+        } else if (angle == 180.0) {
+            return SOUTH;
+        } else if (angle == 90.0) {
+            return WEST;
+        } else if (angle == 270.0) {
+            return EAST;
+        } else if (angle == 315.0) {
+            return NORTHEAST;
+        } else if (angle == 45.0) {
+            return NORTHWEST;
+        } else if (angle == 225.0) {
+            return SOUTHEAST;
+        } else if (angle == 135.0) {
+            return SOUTHWEST;
+        } else {
+            return NONE;
+        }
     }
 }

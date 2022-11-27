@@ -83,7 +83,10 @@ public class Backpack implements ActorContainer<Collectible> {
 
     @Override
     public @Nullable Collectible peek() {
-        return this.content.peek();
+        if(this.size>0) {
+            return this.content.peek();
+        }
+        return null;
     }
 
     @Override

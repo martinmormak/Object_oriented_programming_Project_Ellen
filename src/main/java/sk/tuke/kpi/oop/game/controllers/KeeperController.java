@@ -35,19 +35,19 @@ public class KeeperController implements KeyboardListener {
         if(action.contains(key)){
             switch (key){
                 case ENTER:{
-                    Take take=new Take();
+                    Take<Keeper> take=new Take<>();
                     take.setActor(keeper);
                     take.execute(0);
                     break;
                 }
                 case BACKSPACE:{
-                    Drop drop=new Drop();
+                    Drop<Keeper> drop=new Drop<>();
                     drop.setActor(keeper);
                     drop.execute(0);
                     break;
                 }
                 case S:{
-                    Shift shift=new Shift();
+                    Shift<Keeper> shift=new Shift<>();
                     shift.setActor(keeper);
                     shift.execute(0);
                     break;

@@ -6,7 +6,7 @@ import sk.tuke.kpi.gamelib.actions.Action;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 
-public class Move<A extends Actor> implements Action<Movable> {
+public class Move/*<A extends Actor>*/<M extends Movable> implements Action<Movable> {
     private Direction direction;
     private Actor actor;
     private float duration;

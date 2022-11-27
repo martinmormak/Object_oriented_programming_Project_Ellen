@@ -3,6 +3,7 @@ package sk.tuke.kpi.oop.game.scenarios;
 import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.SceneListener;
+import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.actions.Drop;
 import sk.tuke.kpi.oop.game.actions.Shift;
 import sk.tuke.kpi.oop.game.actions.Take;
@@ -43,13 +44,13 @@ public class FirstSteps implements SceneListener {
         scene.addActor(hammer,-100,0);
         scene.addActor(wrench,0,-100);
         scene.addActor(fireExtinguisher,-100,-100);
-        Take take=new Take();
+        Take<Keeper> take=new Take<>();
         take.setActor(ripley);
         //take.execute(0);
-        Drop drop=new Drop();
+        Drop<Keeper> drop=new Drop<>();
         drop.setActor(ripley);
         //drop.execute(0);
-        Shift shift=new Shift();
+        Shift<Keeper> shift=new Shift<>();
         shift.setActor(ripley);
         //shift.execute(0);
     }
