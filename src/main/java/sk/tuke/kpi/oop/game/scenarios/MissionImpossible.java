@@ -33,7 +33,7 @@ public class MissionImpossible implements SceneListener {
                 return new Locker();
             } else if ("ventilator".equals(name)) {
             return new Ventilator();
-        }
+            }
             return null;
         }
     }
