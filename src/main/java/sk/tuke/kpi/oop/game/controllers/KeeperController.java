@@ -35,24 +35,27 @@ public class KeeperController implements KeyboardListener {
         if(action.contains(key)){
             switch (key){
                 case ENTER:{
-                    Take<Keeper> take=new Take<>();
+                    //Take<Keeper> take=new Take<>();
                     /*take.setActor(keeper);
                     take.execute(0);*/
-                    take.scheduleFor(keeper);
+                    //take.scheduleFor(keeper);
+                    new Take<>().scheduleFor(keeper);
                     break;
                 }
                 case BACKSPACE:{
-                    Drop<Keeper> drop=new Drop<>();
+                    //Drop<Keeper> drop=new Drop<>();
                     /*drop.setActor(keeper);
                     drop.execute(0);*/
-                    drop.scheduleFor(keeper);
+                    //drop.scheduleFor(keeper);
+                    new Drop<>().scheduleFor(keeper);
                     break;
                 }
                 case S:{
-                    Shift<Keeper> shift=new Shift<>();
+                    //Shift<Keeper> shift=new Shift<>().scheduleFor(keeper);
                     /*shift.setActor(keeper);
                     shift.execute(0);*/
-                    shift.scheduleFor(keeper);
+                    //shift.scheduleFor(keeper);
+                    new Shift<>().scheduleFor(keeper);
                     break;
                 }
                 case U:{
@@ -62,7 +65,7 @@ public class KeeperController implements KeyboardListener {
                             break;
                         }
                     }*/
-                    keeper.getScene().getActors().stream().filter(actor->actor instanceof Usable&&actor.intersects(keeper)).forEach(actor->new Use<>((Usable<?>)actor).scheduleForIntersectingWith(keeper));
+                    keeper.getScene().getActors().stream().filter(actor->actor instanceof Usable&&actor.intersects(keeper)).forEach(actor->new Use<>((Usable<?>)actor).scheduleForIntersectingWith(actor));
                     break;
                 }
                 case B:{
