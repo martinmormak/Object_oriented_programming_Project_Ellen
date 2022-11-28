@@ -36,20 +36,23 @@ public class KeeperController implements KeyboardListener {
             switch (key){
                 case ENTER:{
                     Take<Keeper> take=new Take<>();
-                    take.setActor(keeper);
-                    take.execute(0);
+                    /*take.setActor(keeper);
+                    take.execute(0);*/
+                    take.scheduleFor(keeper);
                     break;
                 }
                 case BACKSPACE:{
                     Drop<Keeper> drop=new Drop<>();
-                    drop.setActor(keeper);
-                    drop.execute(0);
+                    /*drop.setActor(keeper);
+                    drop.execute(0);*/
+                    drop.scheduleFor(keeper);
                     break;
                 }
                 case S:{
                     Shift<Keeper> shift=new Shift<>();
-                    shift.setActor(keeper);
-                    shift.execute(0);
+                    /*shift.setActor(keeper);
+                    shift.execute(0);*/
+                    shift.scheduleFor(keeper);
                     break;
                 }
                 case U:{
