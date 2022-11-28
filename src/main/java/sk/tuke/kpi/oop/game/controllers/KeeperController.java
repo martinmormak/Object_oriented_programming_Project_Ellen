@@ -65,7 +65,7 @@ public class KeeperController implements KeyboardListener {
                             break;
                         }
                     }*/
-                    keeper.getScene().getActors().stream().filter(actor->actor instanceof Usable&&actor.intersects(keeper)).forEach(actor->new Use<>((Usable<?>)actor).scheduleForIntersectingWith(actor));
+                    keeper.getScene().getActors().stream().filter(actor->actor instanceof Usable&&actor.intersects(keeper)).forEach(actor->new Use<>((Usable<?>)actor).scheduleForIntersectingWith(keeper));
                     break;
                 }
                 case B:{
@@ -75,7 +75,7 @@ public class KeeperController implements KeyboardListener {
                             break;
                         }
                     }*/
-                    keeper.getScene().getActors().stream().filter(actor->(actor instanceof LockedDoor||actor instanceof Ventilator)&& actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable).forEach(actor->new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(actor));
+                    keeper.getScene().getActors().stream().filter(actor->(actor instanceof LockedDoor||actor instanceof Ventilator)&& actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable).forEach(actor->new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(keeper));
                     break;
                 }
                 default:{
