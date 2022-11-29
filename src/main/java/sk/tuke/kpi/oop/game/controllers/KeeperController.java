@@ -75,7 +75,7 @@ public class KeeperController implements KeyboardListener {
                             break;
                         }
                     }*/
-                    keeper.getScene().getActors().stream().filter(actor->(actor instanceof LockedDoor||actor instanceof Ventilator)&& actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable).forEach(actor->new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(keeper));
+                    keeper.getScene().getActors().stream().filter(actor->actor.intersects(keeper)&&keeper.getBackpack().peek() instanceof Usable).forEach(actor->new Use<>((Usable<?>)keeper.getBackpack().peek()).scheduleForIntersectingWith(keeper));
                     break;
                 }
                 default:{
