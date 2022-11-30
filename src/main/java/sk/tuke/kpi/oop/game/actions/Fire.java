@@ -2,15 +2,13 @@ package sk.tuke.kpi.oop.game.actions;
 
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.Actor;
-import sk.tuke.kpi.gamelib.actions.Action;
+import sk.tuke.kpi.gamelib.framework.actions.AbstractAction;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.characters.Armed;
-import sk.tuke.kpi.oop.game.weapons.Bullet;
 import sk.tuke.kpi.oop.game.weapons.Fireable;
-import sk.tuke.kpi.oop.game.weapons.Firearm;
 
-public class Fire<A extends Armed>implements Action<Armed> {
+public class Fire<A extends Armed> extends AbstractAction<Armed> {
     private Actor actor;
     private boolean done;
     public Fire(){

@@ -9,7 +9,6 @@ import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.Locker;
 import sk.tuke.kpi.oop.game.Ventilator;
-import sk.tuke.kpi.oop.game.actions.Fire;
 import sk.tuke.kpi.oop.game.characters.Alien;
 import sk.tuke.kpi.oop.game.characters.AlienMother;
 import sk.tuke.kpi.oop.game.characters.Ripley;
@@ -37,12 +36,12 @@ public class EscapeRoom implements SceneListener {
             return new Locker();
         } else if ("ventilator".equals(name)) {
             return new Ventilator();
-        /*} else if ("alien".equals(name)) {
-            return new Alien();*/
+        } else if ("alien".equals(name)) {
+            return new Alien();
         } else if ("ammo".equals(name)) {
             return new Ammo();
-        /*} else if ("alien mother".equals(name)) {
-            return new AlienMother();*/
+        } else if ("alien mother".equals(name)) {
+            return new AlienMother();
         }
         return null;
     }
@@ -66,7 +65,6 @@ public class EscapeRoom implements SceneListener {
         AtomicReference<Disposable> disposable = new AtomicReference<>();
         scene.getMessageBus().subscribeOnce(Door.DOOR_OPENED, door -> disposable.set(decrementEnergy(scene.getFirstActorByType(Ripley.class))));
         scene.getMessageBus().subscribeOnce(Ventilator.VENTILATOR_REPAIRED,ventilator -> disposable.get().dispose());
-        scene.addActor(new Alien(),100,100);
     }
     public Disposable decrementEnergy(Ripley ripley){
         //return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);

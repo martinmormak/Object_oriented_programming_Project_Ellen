@@ -17,7 +17,26 @@ public enum Direction {
         this.dy=dy;
     }
     public float getAngle(){
-        return (float) (Math.toDegrees(Math.atan2(getDy(), getDx()))-90);
+        //return (float) (Math.toDegrees(Math.atan2(getDy(), getDx()))-90);
+        if (this == NORTH) {
+            return 0;
+        } else if (this == SOUTH) {
+            return 180;
+        } else if (this == WEST) {
+            return 90;
+        } else if (this == EAST) {
+            return 270;
+        } else if (this == NORTHEAST) {
+            return 315;
+        } else if (this == NORTHWEST) {
+            return 45;
+        } else if (this == SOUTHEAST) {
+            return 225;
+        } else if (this == SOUTHWEST) {
+            return 135;
+        } else {
+            return 0;
+        }
     }
 
     public int getDx() {
@@ -50,12 +69,12 @@ public enum Direction {
         return NONE;
     }
     public static Direction fromAngle(float angle){
-        while (angle>360){
+        /*while (angle>360){
             angle=angle-360;
         }
         while (angle<0){
             angle=angle+360;
-        }
+        }*/
         if (angle == 0.0) {
             return NORTH;
         } else if (angle == 180.0) {
