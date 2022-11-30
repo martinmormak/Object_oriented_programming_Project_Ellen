@@ -68,9 +68,11 @@ public class Move/*<A extends Actor>*/<M extends Movable> implements Action<Mova
             getActor().startedMoving(this.direction);
             wasCallerdBefore=true;
         }
+        actor.getAnimation().setRotation(direction.getAngle());//?
         getActor().setPosition(getActor().getPosX()+getActor().getSpeed()*this.direction.getDx(), actor.getPosY()+getActor().getSpeed()*this.direction.getDy());
         if(getActor().getScene().getMap().intersectsWithWall(getActor())){
             getActor().setPosition(getActor().getPosX()- getActor().getSpeed()*direction.getDx(), getActor().getPosY()- getActor().getSpeed()*direction.getDy());
+            done=true;
         }
         this.beforeDuretion=this.beforeDuretion+deltaTime;
         if(this.duration-this.beforeDuretion<1e-5)

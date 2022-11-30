@@ -3,10 +3,6 @@ package sk.tuke.kpi.oop.game.scenarios;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.*;
-import sk.tuke.kpi.gamelib.actions.ActionSequence;
-import sk.tuke.kpi.gamelib.actions.Invoke;
-import sk.tuke.kpi.gamelib.actions.Wait;
-import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.Locker;
 import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.characters.Ripley;
@@ -51,7 +47,8 @@ public class MissionImpossible implements SceneListener {
         scene.getMessageBus().subscribeOnce(Ventilator.VENTILATOR_REPAIRED,ventilator -> disposable.get().dispose());
     }
     public Disposable decrementEnergy(Ripley ripley){
-        return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);
+        //return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);
+        return null;
     }
 
     @Override

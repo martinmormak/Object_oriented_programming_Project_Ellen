@@ -18,7 +18,7 @@ public class FirstSteps implements SceneListener {
     @Override
     public void sceneInitialized(@NotNull Scene scene) {
         SceneListener.super.sceneInitialized(scene);
-        scene.addActor(ripley,0,0);
+        scene.addActor(ripley,100,300);
         /*Move move=new Move(Direction.SOUTH,2);
         move.setActor(ripley);
         move.execute(1);*/
@@ -28,9 +28,7 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(keeperController);
         Energy energy=new Energy();
         scene.addActor(energy,100,100);
-        ripley.setEnergy(50);
-        Ammo ammo=new Ammo();
-        scene.addActor(ammo,100,200);
+        //ripley.setEnergy(50);
         ripley.setAmmo(480);
         Hammer hammer=new Hammer();
         Wrench wrench=new Wrench();

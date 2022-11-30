@@ -8,9 +8,10 @@ import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.actions.Use;
+import sk.tuke.kpi.oop.game.characters.Alive;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 
-public class Energy extends AbstractActor implements Usable<Ripley>{
+public class Energy extends AbstractActor implements Usable<Alive>{
     public Energy(){
         Animation normalAnimation;
         normalAnimation=new Animation("sprites/energy.png",16,16);
@@ -26,17 +27,17 @@ public class Energy extends AbstractActor implements Usable<Ripley>{
         }
     }
     @Override
-    public void useWith(Ripley ripley) {
-        if(ripley==null)return;
-        if(ripley.getEnergy()<100) {
-            ripley.setEnergy(100);
+    public void useWith(Alive alive) {
+        if(alive==null)return;
+        if(alive.getHealth().getValue()<100) {
+            alive.getHealth().refill(100);
             getScene().removeActor(this);
         }
     }
 
     @Override
-    public Class<Ripley> getUsingActorClass() {
-        return Ripley.class;
+    public Class<Alive> getUsingActorClass() {
+        return Alive.class;
     }
 
     @Override

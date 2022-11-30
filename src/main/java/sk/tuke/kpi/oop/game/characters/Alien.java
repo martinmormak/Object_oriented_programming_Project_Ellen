@@ -1,11 +1,43 @@
 package sk.tuke.kpi.oop.game.characters;
 
+import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
+import sk.tuke.kpi.gamelib.framework.actions.Loop;
+import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
+import sk.tuke.kpi.oop.game.actions.Move;
 
-public class Alien extends AbstractActor implements Movable,Alive,Enemy {
+public class Alien extends AbstractActor implements Movable/*,Alive,Enemy*/ {
+    private Move<Movable> move;
+    private int speed;
+    public Alien(){
+        Animation normalAnimation=new Animation("sprites/alien.png",32,32,0.1f, Animation.PlayMode.LOOP);
+        setAnimation(normalAnimation);
+        speed=5;
+    }
+    public void randomMove(){
+        new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(this);
+    }
+    public void loopRandomMove(){
+        Direction direction;
+        if(move==null){
+            do {
+                direction=Direction.values()[(int) (Math.random()*9)];
+            }while (direction==Direction.NONE);
+            this.move=new Move<>(direction, (float) (Math.random()*5));
+            move.scheduleFor(this);
+        }
+        if(move.isDone()){
+            do {
+                direction=Direction.values()[(int) (Math.random()*9)];
+            }while (direction==Direction.NONE);
+            this.move=new Move<>(Direction.values()[(int) (Math.random()*9)], (float) (Math.random()*5));
+            move.scheduleFor(this);
+        }
+    }
     @Override
     public int getSpeed() {
-        return 0;
+        return speed;
     }
 }

@@ -1,7 +1,6 @@
 package sk.tuke.kpi.oop.game.items;
 
 import org.jetbrains.annotations.NotNull;
-import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
@@ -18,12 +17,8 @@ public class Ammo extends AbstractActor implements Usable<Ripley>{
     }
 
     public void controlAmmo() {
-        for(Actor actor:getScene().getActors()){
-            if(actor instanceof Ripley &&super.intersects(actor)) {
-                new Use<>(this).scheduleFor((Ripley) actor);
-                //this.useWith((Ripley) actor);
-            }
-        }
+        getScene().getActors().stream().filter(actor->actor instanceof Ripley &&super.intersects(actor)).forEach(actor->new Use<>(this).scheduleFor((Ripley) actor));
+        //getScene().getActors().stream().filter(actor->actor instanceof Ripley &&super.intersects(actor)).forEach(actor->this.useWith((Ripley) actor));
     }
 
     @Override

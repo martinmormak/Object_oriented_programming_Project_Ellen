@@ -3,14 +3,12 @@ package sk.tuke.kpi.oop.game.scenarios;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.*;
-import sk.tuke.kpi.gamelib.actions.ActionSequence;
-import sk.tuke.kpi.gamelib.actions.Invoke;
-import sk.tuke.kpi.gamelib.actions.Wait;
-import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.Locker;
 import sk.tuke.kpi.oop.game.Ventilator;
+import sk.tuke.kpi.oop.game.characters.Alien;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.AccessCard;
+import sk.tuke.kpi.oop.game.items.Ammo;
 import sk.tuke.kpi.oop.game.items.Energy;
 import sk.tuke.kpi.oop.game.openables.Door;
 import sk.tuke.kpi.oop.game.openables.LockedDoor;
@@ -33,10 +31,21 @@ public class EscapeRoom implements SceneListener {
             return new Locker();
         } else if ("ventilator".equals(name)) {
             return new Ventilator();
+        } else if ("alien".equals(name)) {
+            return new Alien();
+        } else if ("ammo".equals(name)) {
+            return new Ammo();
         }
         return null;
     }
 }
+
+    @Override
+    public void sceneCreated(@NotNull Scene scene) {
+        SceneListener.super.sceneCreated(scene);
+        scene.getMessageBus().subscribe(World.ACTOR_ADDED_TOPIC,(actor)-> {if(actor instanceof Alien){((Alien) actor).randomMove();}});
+    }
+
     @Override
     public void sceneInitialized(@NotNull Scene scene) {
         SceneListener.super.sceneInitialized(scene);
@@ -51,7 +60,8 @@ public class EscapeRoom implements SceneListener {
         scene.getMessageBus().subscribeOnce(Ventilator.VENTILATOR_REPAIRED,ventilator -> disposable.get().dispose());
     }
     public Disposable decrementEnergy(Ripley ripley){
-        return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);
+        //return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);
+        return null;
     }
 
     @Override
