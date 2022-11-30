@@ -50,12 +50,12 @@ public enum Direction {
         return NONE;
     }
     public static Direction fromAngle(float angle){
-        /*while (angle>360){
+        while (angle>360){
             angle=angle-360;
         }
         while (angle<0){
             angle=angle+360;
-        }*/
+        }
         if (angle == 0.0) {
             return NORTH;
         } else if (angle == 180.0) {

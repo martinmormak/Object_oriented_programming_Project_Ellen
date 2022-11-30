@@ -89,7 +89,7 @@ public class Teleport extends AbstractActor {
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);
-        new  Loop<>(new Invoke<>(this::controlTeleport)).scheduleFor(this);
-        new  Loop<>(new Invoke<>(this::controlEnteredPlayers)).scheduleFor(this);
+        new Loop<>(new Invoke<>(this::controlTeleport)).scheduleFor(this);
+        new Loop<>(new Invoke<>(this::controlEnteredPlayers)).scheduleFor(this);
     }
 }

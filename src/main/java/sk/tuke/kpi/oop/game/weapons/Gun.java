@@ -1,11 +1,16 @@
 package sk.tuke.kpi.oop.game.weapons;
 
 public class Gun extends Firearm{
-    protected Gun(int maximumShots, int initialShots) {
-        super(maximumShots, initialShots);
+    public Gun(int initialShots, int maximumShots) {
+        super(initialShots, maximumShots);
     }
 
-    protected Gun(int maximumShots) {
+    public Gun(int maximumShots) {
         super(maximumShots);
+    }
+
+    @Override
+    protected Fireable createBullet() {
+        return new Bullet();
     }
 }

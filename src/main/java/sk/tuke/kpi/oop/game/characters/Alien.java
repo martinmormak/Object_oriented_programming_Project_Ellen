@@ -1,6 +1,7 @@
 package sk.tuke.kpi.oop.game.characters;
 
 import org.jetbrains.annotations.NotNull;
+import sk.tuke.kpi.gamelib.Actor;
 import sk.tuke.kpi.gamelib.Scene;
 import sk.tuke.kpi.gamelib.actions.Invoke;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
@@ -14,8 +15,8 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     private Move<Movable> move;
     private int speed;
     private Health health;
+    private Animation normalAnimation=new Animation("sprites/alien.png",32,32,0.1f, Animation.PlayMode.LOOP);
     public Alien(int health){
-        Animation normalAnimation=new Animation("sprites/alien.png",32,32,0.1f, Animation.PlayMode.LOOP);
         setAnimation(normalAnimation);
         this.speed=5;
         this.health=new Health(health);
@@ -24,7 +25,7 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
         this(100);
     }
     public void randomMove(){
-        new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(this);
+        //new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(this);
     }
     public void loopRandomMove(){
         Direction direction;
@@ -43,6 +44,12 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
             move.scheduleFor(this);
         }
     }
+    public void controlHealth(){
+        if(this.health.getValue()<=0){
+            getScene().removeActor(this);
+            getScene().cancelActions(this);
+        }
+    }
     @Override
     public int getSpeed() {
         return speed;
@@ -52,6 +59,14 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     public Health getHealth() {
         return health;
     }
+
+    @Override
+    public void startedMoving(Direction direction) {
+        Movable.super.startedMoving(direction);
+        this.getAnimation().setRotation(direction.getAngle());
+        this.getAnimation().play();
+    }
+
     @Override
     public void addedToScene(@NotNull Scene scene) {
         super.addedToScene(scene);
@@ -64,5 +79,6 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
 
         //new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Ripley&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
         new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
+        //new Loop<>(new Invoke<>(this::controlHealth)).scheduleFor(this);
     }
 }

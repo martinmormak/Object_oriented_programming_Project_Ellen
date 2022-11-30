@@ -13,18 +13,22 @@ import sk.tuke.kpi.oop.game.Keeper;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.controllers.KeeperController;
 import sk.tuke.kpi.oop.game.controllers.MovableController;
+import sk.tuke.kpi.oop.game.controllers.ShooterController;
 import sk.tuke.kpi.oop.game.items.Backpack;
+import sk.tuke.kpi.oop.game.weapons.Firearm;
+import sk.tuke.kpi.oop.game.weapons.Gun;
 
-public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
+public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Armed {
     private Animation normalAnimation;
     private Animation diedAnimation;
     private int speed;
     //private int energy;
-    private int ammo;
+    //private int ammo;
     private Health health;
     private Backpack backpack;
     private Disposable movableDisposable;
     private Disposable keeperDisposable;
+    private Firearm firearm;
     public static final Topic<Ripley> RIPLEY_DIED = Topic.create("Ripley died", Ripley.class);
     public Ripley(){
         super("Ellen");
@@ -34,9 +38,10 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
         this.normalAnimation.stop();
         this.speed=2;
         //this.energy=100;
-        this.ammo=0;
+        //this.ammo=0;
         health=new Health(100);
         this.backpack=new Backpack("Ripley's backpack",10);
+        firearm=new Gun(0,500);
     }
 
     /*public int getEnergy() {
@@ -55,18 +60,19 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
         }
     }*/
 
-    public int getAmmo() {
-        return ammo;
+    /*public int getAmmo() {
+        return this.ammo;
     }
 
     public void setAmmo(int ammo) {
         this.ammo = ammo;
-    }
+    }*/
     public void showRipleyState(){
         int windowHeight = this.getScene().getGame().getWindowSetup().getHeight();
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
         this.getScene().getGame().getOverlay().drawText(String.valueOf("Energy: "+this.getHealth().getValue()),15,yTextPos-15);
-        this.getScene().getGame().getOverlay().drawText(String.valueOf("Ammo: "+ this.getAmmo()),15,yTextPos-30);
+        this.getScene().getGame().getOverlay().drawText(String.valueOf("Ammo: "+ this.getFirearm().getAmmo()),15,yTextPos-30);
+        this.getScene().getGame().getOverlay().drawText(String.valueOf("Ammo: "+ this.getScene().getFirstActorByType(Alien.class).getHealth().getValue()),15,yTextPos-45);
         this.getScene().getGame().pushActorContainer(this.getBackpack());
     }
 
@@ -105,6 +111,8 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
         movableDisposable=scene.getInput().registerListener(movableController);
         KeeperController keeperController=new KeeperController(this);
         keeperDisposable=scene.getInput().registerListener(keeperController);
+        ShooterController shooterController=new ShooterController(this);
+        keeperDisposable=scene.getInput().registerListener(shooterController);
         scene.follow(this);
         this.health.onExhaustion(()->{
             getScene().getMessageBus().publish(RIPLEY_DIED,this);
@@ -112,5 +120,15 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
             movableDisposable.dispose();
             keeperDisposable.dispose();
             scene.cancelActions(this);});
+    }
+
+    @Override
+    public Firearm getFirearm() {
+        return firearm;
+    }
+
+    @Override
+    public void setFirearm(Firearm weapon) {
+        firearm=weapon;
     }
 }

@@ -1,21 +1,29 @@
 package sk.tuke.kpi.oop.game.weapons;
 public abstract class Firearm {
     private int maximumShots;
-    private int initialShots;
+    private int actualShots;
 
-    protected  Firearm(int maximumShots, int initialShots){
+    public Firearm(int actualShots, int maximumShots){
+        this.actualShots=actualShots;
         this.maximumShots=maximumShots;
-        this.initialShots=initialShots;
     }
-    protected  Firearm(int maximumShots){
+    public Firearm(int maximumShots){
         this(maximumShots,maximumShots);
     }
-
-    public int getMaximumShots() {
-        return maximumShots;
+    public int getAmmo(){
+        return actualShots;
     }
-
-    public int getInitialShots() {
-        return initialShots;
+    public void reload(int newAmmo){
+        actualShots=Math.min(actualShots+newAmmo,maximumShots);
     }
+    public Fireable fire(){
+        if(this.getAmmo()>0){
+            if(createBullet()!=null){
+                actualShots--;
+            }
+            return createBullet();
+        }
+        return null;
+    }
+    protected abstract Fireable createBullet();
 }
