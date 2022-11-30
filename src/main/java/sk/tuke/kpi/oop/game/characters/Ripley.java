@@ -110,6 +110,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive {
             getScene().getMessageBus().publish(RIPLEY_DIED,this);
             setAnimation(diedAnimation);
             movableDisposable.dispose();
-            keeperDisposable.dispose();});
+            keeperDisposable.dispose();
+            scene.cancelActions(this);});
     }
 }

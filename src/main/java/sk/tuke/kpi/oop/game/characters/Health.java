@@ -29,6 +29,7 @@ public class Health {
         this.refill(this.maximalHealth);
     }
     public void drain(int amount){
+        if(actualHealth<=0)return;
         this.actualHealth=Math.max(this.actualHealth-amount,0);
         if(this.actualHealth==0){
             list.stream().forEach(actor->actor.apply());

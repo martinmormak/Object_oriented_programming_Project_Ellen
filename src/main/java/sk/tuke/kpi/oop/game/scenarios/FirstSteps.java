@@ -28,7 +28,7 @@ public class FirstSteps implements SceneListener {
         scene.getInput().registerListener(keeperController);
         Energy energy=new Energy();
         scene.addActor(energy,100,100);
-        //ripley.setEnergy(50);
+        ripley.getHealth().drain(50);
         ripley.setAmmo(480);
         Hammer hammer=new Hammer();
         Wrench wrench=new Wrench();

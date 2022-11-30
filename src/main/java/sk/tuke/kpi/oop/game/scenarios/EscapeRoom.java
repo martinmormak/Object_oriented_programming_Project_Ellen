@@ -3,9 +3,14 @@ package sk.tuke.kpi.oop.game.scenarios;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import sk.tuke.kpi.gamelib.*;
+import sk.tuke.kpi.gamelib.actions.ActionSequence;
+import sk.tuke.kpi.gamelib.actions.Invoke;
+import sk.tuke.kpi.gamelib.actions.Wait;
+import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.oop.game.Locker;
 import sk.tuke.kpi.oop.game.Ventilator;
 import sk.tuke.kpi.oop.game.characters.Alien;
+import sk.tuke.kpi.oop.game.characters.AlienMother;
 import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.AccessCard;
 import sk.tuke.kpi.oop.game.items.Ammo;
@@ -35,6 +40,8 @@ public class EscapeRoom implements SceneListener {
             return new Alien();
         } else if ("ammo".equals(name)) {
             return new Ammo();
+        } else if ("alien mother".equals(name)) {
+            return new AlienMother();
         }
         return null;
     }
@@ -61,7 +68,7 @@ public class EscapeRoom implements SceneListener {
     }
     public Disposable decrementEnergy(Ripley ripley){
         //return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.setEnergy(ripley.getEnergy()-1)))).scheduleFor(ripley);
-        return null;
+        return new Loop<>(new ActionSequence<>(new Wait<>(1),new Invoke<Actor>(rilpey1->ripley.getHealth().drain(1)))).scheduleFor(ripley);
     }
 
     @Override
