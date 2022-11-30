@@ -43,10 +43,9 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
             move.scheduleFor(this);
         }
     }
-    public void controlHealth(){
+    public void controlHealth(Scene scene){
         if(this.health.getValue()<=0){
-            getScene().removeActor(this);
-            getScene().cancelActions(this);
+            scene.removeActor(this);
         }
     }
     @Override
@@ -78,6 +77,6 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
 
         //new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Ripley&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
         new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
-        //new Loop<>(new Invoke<>(this::controlHealth)).scheduleFor(this);
+        //new Loop<>(new Invoke<>(()->this.controlHealth(scene))).scheduleFor(this);
     }
 }

@@ -72,7 +72,7 @@ public class Ripley extends AbstractActor implements Movable, Keeper, Alive, Arm
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
         this.getScene().getGame().getOverlay().drawText(String.valueOf("Energy: "+this.getHealth().getValue()),15,yTextPos-15);
         this.getScene().getGame().getOverlay().drawText(String.valueOf("Ammo: "+ this.getFirearm().getAmmo()),15,yTextPos-30);
-        //this.getScene().getGame().getOverlay().drawText(String.valueOf("Alien: "+ this.getScene().getFirstActorByType(Alien.class).getHealth().getValue()),15,yTextPos-45);
+        this.getScene().getGame().getOverlay().drawText(String.valueOf("Alien: "+ this.getScene().getFirstActorByType(Alien.class).getHealth().getValue()),15,yTextPos-45);
         this.getScene().getGame().pushActorContainer(this.getBackpack());
     }
 
