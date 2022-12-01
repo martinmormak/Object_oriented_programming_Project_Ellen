@@ -13,7 +13,7 @@ import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     private int speed;
     private Health health;
-    Behaviour<? super Alien> behaviour;
+    private Behaviour<? super Alien> behaviour;
     private Animation normalAnimation=new Animation("sprites/alien.png",32,32,0.1f, Animation.PlayMode.LOOP);
     public Alien(int health){
         setAnimation(normalAnimation);

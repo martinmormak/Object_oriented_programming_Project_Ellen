@@ -18,7 +18,7 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
         HORIZONTAL,
         VERTICAL;
     }
-    Orientation orientation;
+    private Orientation orientation;
 
     public static final Topic<Door> DOOR_OPENED = Topic.create("door opened", Door.class);
     public static final Topic<Door> DOOR_CLOSED = Topic.create("door closed", Door.class);
