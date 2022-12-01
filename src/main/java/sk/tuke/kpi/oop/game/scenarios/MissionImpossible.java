@@ -13,7 +13,6 @@ import sk.tuke.kpi.oop.game.characters.Ripley;
 import sk.tuke.kpi.oop.game.items.AccessCard;
 import sk.tuke.kpi.oop.game.items.Energy;
 import sk.tuke.kpi.oop.game.openables.Door;
-import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -25,8 +24,8 @@ public class MissionImpossible implements SceneListener {
                 return new Ripley();
             } else if ("energy".equals(name)) {
                 return new Energy();
-            } else if ("door".equals(name)) {
-                return new LockedDoor();
+            /*} else if ("door".equals(name)) {
+                return new Door();*/
             } else if ("access card".equals(name)) {
                 return new AccessCard();
             } else if ("locker".equals(name)) {

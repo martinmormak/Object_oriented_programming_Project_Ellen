@@ -4,8 +4,8 @@ import sk.tuke.kpi.gamelib.Actor;
 
 public class LockedDoor extends Door{
     private boolean status;
-    public LockedDoor(){
-        super();
+    public LockedDoor(Orientation orientation){
+        super(orientation);
         status=true;
     }
 

@@ -16,7 +16,6 @@ import sk.tuke.kpi.oop.game.items.AccessCard;
 import sk.tuke.kpi.oop.game.items.Ammo;
 import sk.tuke.kpi.oop.game.items.Energy;
 import sk.tuke.kpi.oop.game.openables.Door;
-import sk.tuke.kpi.oop.game.openables.LockedDoor;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -28,8 +27,12 @@ public class EscapeRoom implements SceneListener {
             return new Ripley();
         } else if ("energy".equals(name)) {
             return new Energy();
-        } else if ("door".equals(name)) {
-            return new LockedDoor();
+        } else if (name.contains("door")) {
+            if("vertical".equals(type)) {
+                return new Door(name, Door.Orientation.VERTICAL);
+            }else if ("horizontal".equals(type)) {
+                return new Door(name, Door.Orientation.HORIZONTAL);
+            }
         } else if ("access card".equals(name)) {
             return new AccessCard();
         } else if ("locker".equals(name)) {
