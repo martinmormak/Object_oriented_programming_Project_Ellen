@@ -37,6 +37,7 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         if(fireable==null)return;
         int posX = 0;
         int posY=0;
+        done=true;
         switch(Direction.fromAngle(getActor().getAnimation().getRotation())){
             case NORTH:{
                 posX=getActor().getPosX()+getActor().getWidth()/2-fireable.getWidth()/2;
@@ -87,7 +88,6 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         //getActor().getScene().addActor((Actor) fireable,getActor().getPosX()+getActor().getWidth()/2-fireable.getWidth()/2,getActor().getPosY()+getActor().getHeight()/2-fireable.getHeight()/2);
         getActor().getScene().addActor((Actor) fireable,posX,posY);
         new Move<Movable>(Direction.fromAngle(getActor().getAnimation().getRotation()),1000).scheduleFor(fireable);
-        done=true;
     }
 
     @Override

@@ -30,6 +30,7 @@ public class RandomlyMoving<M extends Movable> implements Behaviour<M>{
     }
     @Override
     public void setUp(M actor) {
+        if(actor==null)return;
         new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(actor);
     }
 }

@@ -17,6 +17,7 @@ public class Observing<A extends Actor, T> implements Behaviour<A> {
     }
     @Override
     public void setUp(A actor) {
+        if(actor==null)return;
         actor.getScene().getMessageBus().subscribe(topic,massage-> {
             if (predicate.test(massage)) {
                 delegate.setUp(actor);

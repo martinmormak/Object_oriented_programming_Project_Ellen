@@ -83,6 +83,7 @@ public class EscapeRoom implements SceneListener {
         /*AtomicReference<Disposable> disposable = new AtomicReference<>();
         scene.getMessageBus().subscribeOnce(Door.DOOR_OPENED, door -> disposable.set(decrementEnergy(scene.getFirstActorByType(Ripley.class))));
         scene.getMessageBus().subscribeOnce(Ventilator.VENTILATOR_REPAIRED,ventilator -> disposable.get().dispose());*/
+        //scene.getFirstActorByType(Ripley.class).getHealth().drain(50);
 
     }
     public Disposable decrementEnergy(Ripley ripley){
