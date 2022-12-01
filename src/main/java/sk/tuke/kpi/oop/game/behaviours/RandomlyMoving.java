@@ -6,12 +6,12 @@ import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.actions.Move;
 
-public class RandomlyMoving implements Behaviour<Movable>{
+public class RandomlyMoving<M extends Movable> implements Behaviour<M>{
     private Move<Movable> move;
-    public void randomMove(Movable actor){
+    public void randomMove(M actor){
         new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(actor);
     }
-    public void loopRandomMove(Movable actor){
+    public void loopRandomMove(M actor){
         Direction direction;
         if(move==null){
             do {
@@ -29,7 +29,7 @@ public class RandomlyMoving implements Behaviour<Movable>{
         }
     }
     @Override
-    public void setUp(Movable actor) {
+    public void setUp(M actor) {
         if(actor==null)return;
         new Loop<>(new Invoke<>(this::loopRandomMove)).scheduleFor(actor);
     }

@@ -42,22 +42,22 @@ public class EscapeRoom implements SceneListener {
             return new Ventilator();
         } else if ("alien".equals(name)) {
             if("running".equals(type)){
-                return new Alien(new RandomlyMoving());
+                return new Alien(new RandomlyMoving<>());
             } else if ("waiting1".equals(type)){
-                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving()));
+                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving<>()));
             } else if ("waiting2".equals(type)){
-                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving()));
+                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving<>()));
             }
             return new Alien(null);
         } else if ("ammo".equals(name)) {
             return new Ammo();
         } else if ("alien mother".equals(name)) {
             if("running".equals(type)){
-                return new AlienMother(new RandomlyMoving());
+                return new AlienMother(new RandomlyMoving<>());
             } else if ("waiting1".equals(type)){
-                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving()));
+                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving<>()));
             } else if ("waiting2".equals(type)){
-                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving()));
+                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving<>()));
             }
             return new AlienMother(null);
         }
@@ -102,6 +102,11 @@ public class EscapeRoom implements SceneListener {
         int yTextPos = windowHeight - GameApplication.STATUS_LINE_OFFSET;
         int windowWidth = scene.getGame().getWindowSetup().getHeight();
         int xTextPos = windowWidth - GameApplication.STATUS_LINE_OFFSET;
+        scene.getMessageBus().subscribe(Ripley.RIPLEY_DIED,ripley -> {
+            scene.getActors().stream().forEach(actor-> scene.cancelActions(actor));
+            new Loop<>(new Invoke<>(()->scene.getGame().getOverlay().drawText("GAME OVER!",xTextPos/2,yTextPos/2))).scheduleOn(scene);
+            new ActionSequence<>(new Wait<>(5), new Invoke<>(()->scene.getGame().stop())).scheduleOn(scene);
+        });
         scene.getMessageBus().subscribe(Door.DOOR_OPENED,door -> {
             if(door.getName().equals("exit door")){
                 scene.getActors().stream().forEach(actor-> scene.cancelActions(actor));
