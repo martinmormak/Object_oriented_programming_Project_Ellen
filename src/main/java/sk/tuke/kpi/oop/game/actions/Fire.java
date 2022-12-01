@@ -9,21 +9,8 @@ import sk.tuke.kpi.oop.game.characters.Armed;
 import sk.tuke.kpi.oop.game.weapons.Fireable;
 
 public class Fire<A extends Armed> extends AbstractAction<A> {
-    /*private A actor;
-    private boolean done;*/
     public Fire(){
-       // done=false;
     }
-
-    /*@Override
-    public @Nullable A getActor() {
-        return (A) actor;
-    }
-
-    @Override
-    public void setActor(@Nullable A actor) {
-        this.actor=actor;
-    }*/
 
     @Override
     public void execute(float deltaTime) {
@@ -32,7 +19,6 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         if(fireable==null)return;
         int posX = 0;
         int posY=0;
-        setDone(true);
         //done=true;
         switch(Direction.fromAngle(getActor().getAnimation().getRotation())){
             case NORTH:{
@@ -79,15 +65,8 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
                 break;
             }
         }
-        //posX=getActor().getPosX()+getActor().getWidth()/2-fireable.getWidth()/2;
-        //posY=getActor().getPosY()+getActor().getHeight()/2-fireable.getHeight()/2;
-        //getActor().getScene().addActor((Actor) fireable,getActor().getPosX()+getActor().getWidth()/2-fireable.getWidth()/2,getActor().getPosY()+getActor().getHeight()/2-fireable.getHeight()/2);
         getActor().getScene().addActor((Actor) fireable,posX,posY);
         new Move<Movable>(Direction.fromAngle(getActor().getAnimation().getRotation()),1000).scheduleFor(fireable);
+        setDone(true);
     }
-
-    /*@Override
-    public void reset() {
-        done=false;
-    }*/
 }
