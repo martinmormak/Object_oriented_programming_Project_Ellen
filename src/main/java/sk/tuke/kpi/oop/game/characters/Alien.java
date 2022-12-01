@@ -8,11 +8,9 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
-import sk.tuke.kpi.oop.game.actions.Move;
 import sk.tuke.kpi.oop.game.behaviours.Behaviour;
 
 public class Alien extends AbstractActor implements Movable,Alive,Enemy {
-    private Move<Movable> move;
     private int speed;
     private Health health;
     Behaviour<? super Alien> behaviour;

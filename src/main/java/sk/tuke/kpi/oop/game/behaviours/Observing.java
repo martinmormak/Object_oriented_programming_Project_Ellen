@@ -1,8 +1,6 @@
 package sk.tuke.kpi.oop.game.behaviours;
 
 import sk.tuke.kpi.gamelib.Actor;
-import sk.tuke.kpi.gamelib.Disposable;
-import sk.tuke.kpi.gamelib.World;
 import sk.tuke.kpi.gamelib.messages.Topic;
 
 import java.util.function.Predicate;
