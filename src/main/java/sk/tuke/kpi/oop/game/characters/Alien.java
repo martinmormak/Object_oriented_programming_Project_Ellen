@@ -77,6 +77,6 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
 
         //new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Ripley&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
         new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
-        //new Loop<>(new Invoke<>(()->this.controlHealth(scene))).scheduleFor(this);
+        new Loop<>(new Invoke<>(()->this.controlHealth(scene))).scheduleFor(this);
     }
 }
