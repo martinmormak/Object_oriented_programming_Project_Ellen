@@ -26,7 +26,7 @@ public class Main {
 
         //MissionImpossible missionImpossible =new MissionImpossible();
 
-        EscapeRoom escapeRoom =new EscapeRoom();
+        EscapeRoom escapeRoom = new EscapeRoom();
 
         //pridanie scenara na scenu
         scene.addListener(escapeRoom);
