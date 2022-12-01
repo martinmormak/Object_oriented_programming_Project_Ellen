@@ -14,7 +14,7 @@ public class Door extends AbstractActor implements Openable, Usable<Actor> {
     private Animation openAnimation;
     private Animation closeAnimation;
     private boolean status;
-    public enum Orientation{
+    public static enum Orientation{
         HORIZONTAL,
         VERTICAL;
     }
