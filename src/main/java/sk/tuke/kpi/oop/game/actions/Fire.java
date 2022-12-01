@@ -37,7 +37,7 @@ public class Fire<A extends Armed> extends AbstractAction<A> {
         if(fireable==null)return;
         int posX = 0;
         int posY=0;
-        done=true;
+        setDone(true);
         switch(Direction.fromAngle(getActor().getAnimation().getRotation())){
             case NORTH:{
                 posX=getActor().getPosX()+getActor().getWidth()/2-fireable.getWidth()/2;

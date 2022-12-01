@@ -42,22 +42,22 @@ public class EscapeRoom implements SceneListener {
             return new Ventilator();
         } else if ("alien".equals(name)) {
             if("running".equals(type)){
-                return new Alien(new RandomlyMoving<>());
+                return new Alien(new RandomlyMoving());
             } else if ("waiting1".equals(type)){
-                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving<>()));
+                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving()));
             } else if ("waiting2".equals(type)){
-                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving<>()));
+                return new Alien(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving()));
             }
             return new Alien(null);
         } else if ("ammo".equals(name)) {
             return new Ammo();
         } else if ("alien mother".equals(name)) {
             if("running".equals(type)){
-                return new AlienMother(new RandomlyMoving<>());
+                return new AlienMother(new RandomlyMoving());
             } else if ("waiting1".equals(type)){
-                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving<>()));
+                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("front door"),new RandomlyMoving()));
             } else if ("waiting2".equals(type)){
-                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving<>()));
+                return new AlienMother(new Observing<>(Door.DOOR_OPENED,actor->actor.getName().equals("back door"),new RandomlyMoving()));
             }
             return new AlienMother(null);
         }
