@@ -20,7 +20,7 @@ public class ShooterController implements KeyboardListener {
     public void keyPressed(Input.Key key) {
         KeyboardListener.super.keyPressed(key);
         if(this.armed==null)return;
-        if(action.contains(key)&&key==Input.Key.SPACE&&armed.getFirearm().getAmmo()>0){
+        if(action.contains(key)&&key==Input.Key.SPACE){
             new Fire<>().scheduleFor(armed);
         }
     }
