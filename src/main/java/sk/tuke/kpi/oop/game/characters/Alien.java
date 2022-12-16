@@ -2,10 +2,13 @@ package sk.tuke.kpi.oop.game.characters;
 
 import org.jetbrains.annotations.NotNull;
 import sk.tuke.kpi.gamelib.Scene;
+import sk.tuke.kpi.gamelib.actions.ActionSequence;
 import sk.tuke.kpi.gamelib.actions.Invoke;
+import sk.tuke.kpi.gamelib.actions.Wait;
 import sk.tuke.kpi.gamelib.framework.AbstractActor;
 import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
+import sk.tuke.kpi.gamelib.messages.Topic;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.Movable;
 import sk.tuke.kpi.oop.game.behaviours.Behaviour;
@@ -15,6 +18,8 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     private Health health;
     private Behaviour<? super Alien> behaviour;
     private Animation normalAnimation=new Animation("sprites/alien.png",32,32,0.1f, Animation.PlayMode.LOOP);
+
+    public static final Topic<Alien> ALIEN_DIED = Topic.create("Alien died", Alien.class);
     public Alien(int health){
         setAnimation(normalAnimation);
         this.speed=5;
@@ -23,7 +28,7 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     }
     public Alien(int health, Behaviour<? super Alien> behaviour){
         setAnimation(normalAnimation);
-        this.speed=5;
+        this.speed=1;
         this.health=new Health(health);
         this.behaviour= behaviour;
     }
@@ -56,6 +61,7 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
     public void controlHealth(Scene scene){
         if(this.health.getValue()<=0){
             scene.removeActor(this);
+            scene.getMessageBus().publish(ALIEN_DIED,this);
         }
     }
     @Override
@@ -86,8 +92,17 @@ public class Alien extends AbstractActor implements Movable,Alive,Enemy {
         //new Loop<>(new Invoke<>().scheduleFor(this));
 
         //new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Ripley&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
-        new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
+        //new Loop<>(new Invoke<>(()->scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1)))).scheduleFor(this);
+        contolIntersecting(scene);
         new Loop<>(new Invoke<>(()->this.controlHealth(scene))).scheduleFor(this);
         if(behaviour!=null){behaviour.setUp(this);}
+    }
+
+    public void contolIntersecting(Scene scene){
+        scene.getActors().stream().filter(actor -> actor instanceof Alive&&!(actor instanceof Enemy)&&this.intersects(actor)).forEach(actor -> ((Alive)actor).getHealth().drain(1));
+        new ActionSequence<>(
+            new Wait<>(0.25f),
+            new Invoke<>(()->contolIntersecting(scene))
+        ).scheduleOn(scene);
     }
 }

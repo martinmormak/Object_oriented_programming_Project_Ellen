@@ -8,6 +8,7 @@ import sk.tuke.kpi.gamelib.framework.actions.Loop;
 import sk.tuke.kpi.gamelib.graphics.Animation;
 import sk.tuke.kpi.oop.game.Direction;
 import sk.tuke.kpi.oop.game.characters.Alive;
+import sk.tuke.kpi.oop.game.openables.Door;
 
 public class Bullet extends AbstractActor implements Fireable {
     private int speed;
@@ -21,7 +22,7 @@ public class Bullet extends AbstractActor implements Fireable {
             /*if (((Alive) actor).getHealth().getValue() <= 0) {
                 scene.removeActor(actor);
             }*/});
-        scene.getActors().stream().filter(actor -> !(actor instanceof Alive)&&actor!=this&&this.intersects(actor)).forEach(actor -> {scene.removeActor(this);});
+        scene.getActors().stream().filter(actor -> !(actor instanceof Alive)&&!(actor instanceof Door)&&actor!=this&&this.intersects(actor)).forEach(actor -> {scene.removeActor(this);});
     }
     @Override
     public int getSpeed() {
